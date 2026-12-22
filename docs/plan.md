@@ -1,6 +1,6 @@
 # Qué se cuece: plan del proyecto
 
-Última revisión: 2026-12-22. Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arriba.
+Plan técnico para construir lo que describe la [visión del producto](vision.md). Última revisión: 2026-12-23. Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arriba.
 
 ## Objetivo
 
@@ -17,21 +17,21 @@ Aplicación móvil (PWA) para gestionar la alimentación doméstica: despensa, l
 | Backend | Java, Spring Boot y Spring Modulith | Decidido |
 | Alojamiento del backend | Google Cloud Run, facturación por petición | Decidido |
 | Base de datos principal | Neon (PostgreSQL) | Decidido |
-| Base de datos de `recipes` | MongoDB Atlas, a partir de la fase 4 | Decidido |
+| Base de datos de `recipes` | MongoDB Atlas, a partir de la etapa 3 | Decidido |
 | Frontend | React, TypeScript, Vite, `vite-plugin-pwa` y Tailwind CSS | Según el plan inicial |
 | Alojamiento del frontend | Cloudflare Pages | Propuesto |
 | Repositorio | GitHub, público y único para backend y frontend | Decidido |
 | Estructura del código | Primero el dominio: módulos en el backend y Scope Rule en el frontend | Decidido |
 | Idioma | Código en inglés; `docs/` y textos de la app en español | Decidido |
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
-| Despliegue continuo | Al fusionar en `main`, a partir de la fase 3 | Decidido |
-| Lectura de tickets | Tesseract.js en el navegador | Propuesto |
+| Despliegue continuo | Al fusionar en `main`, desde la etapa 1 | Decidido |
 
 ## Módulos
 
 | Módulo | Responsabilidad | Persistencia |
 |---|---|---|
-| `pantry` | Existencias y fechas de caducidad | PostgreSQL |
+| `household` (propuesto) | Casa y miembros; todos los datos pertenecen a una casa | PostgreSQL |
+| `pantry` | Productos con su estado o unidades, y preparados del congelador con raciones y fecha | PostgreSQL |
 | `shopping` | Lista de la compra; publica `ProductPurchasedEvent` | PostgreSQL |
 | `planner` | Calendario semanal; cruza recetas, despensa y compra | PostgreSQL |
 | `recipes` | Platos, ingredientes y pasos | MongoDB |
@@ -65,10 +65,23 @@ Consultados en las páginas oficiales el 2026-12-22. Conviene revisarlos antes d
 
 ## Hoja de ruta
 
-1. **Backend base:** proyecto Spring Boot y Modulith, PostgreSQL, y módulos `pantry` y `shopping` conectados por eventos.
-2. **Frontend base:** PWA con las vistas de despensa y compra.
-3. **Despliegue temprano:** probar la aplicación real en el teléfono.
-4. **Ampliación:** `recipes` con MongoDB Atlas, `planner` y lectura de tickets.
+Las etapas son las de la visión. Cada una incluye backend, frontend y despliegue, y termina con algo que se usa en casa.
+
+| Etapa | Alcance técnico |
+|---|---|
+| 1. Lista compartida | Esqueletos con CI, primer despliegue, casa con dos miembros, productos con tres estados y lista por tienda |
+| 2. Despensa y congelador | Unidades opcionales, preparados por raciones y avisos |
+| 3. Comidas | `recipes` con MongoDB Atlas y cruce con la despensa |
+| 4. Plan semanal | `planner` y generación de la lista de la compra |
+| 5. Extras | IA, orden por pasillos y varias casas |
+
+La etapa 1 se divide en entregas pequeñas: la primera despliega una pantalla mínima en el teléfono para validar el recorrido completo.
+
+## Por decidir
+
+- Dependencias entre módulos.
+- Acceso de los dos miembros a la casa.
+- Funcionamiento de la lista con mala cobertura y con dos personas marcando a la vez.
 
 ## Alternativas descartadas
 
