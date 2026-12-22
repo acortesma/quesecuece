@@ -1,6 +1,6 @@
-# Plan: app de gestión de comidas y despensa
+# Qué se cuece: plan del proyecto
 
-Última revisión: 2026-12-22. `cocina` es un nombre provisional.
+Última revisión: 2026-12-22. Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arriba.
 
 ## Objetivo
 
@@ -17,25 +17,30 @@ Aplicación móvil (PWA) para gestionar la alimentación doméstica: despensa, l
 | Backend | Java, Spring Boot y Spring Modulith | Decidido |
 | Alojamiento del backend | Google Cloud Run, facturación por petición | Decidido |
 | Base de datos principal | Neon (PostgreSQL) | Decidido |
-| Base de datos de `recetas` | MongoDB Atlas, a partir de la fase 4 | Decidido |
+| Base de datos de `recipes` | MongoDB Atlas, a partir de la fase 4 | Decidido |
 | Frontend | React, TypeScript, Vite, `vite-plugin-pwa` y Tailwind CSS | Según el plan inicial |
 | Alojamiento del frontend | Cloudflare Pages | Propuesto |
+| Repositorio | GitHub, público y único para backend y frontend | Decidido |
+| Estructura del código | Primero el dominio: módulos en el backend y Scope Rule en el frontend | Decidido |
+| Idioma | Código en inglés; `docs/` y textos de la app en español | Decidido |
+| Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
+| Despliegue continuo | Al fusionar en `main`, a partir de la fase 3 | Decidido |
 | Lectura de tickets | Tesseract.js en el navegador | Propuesto |
 
 ## Módulos
 
 | Módulo | Responsabilidad | Persistencia |
 |---|---|---|
-| `despensa` | Existencias y fechas de caducidad | PostgreSQL |
-| `compra` | Lista de la compra; publica `ProductoCompradoEvent` | PostgreSQL |
-| `planificador` | Calendario semanal; cruza recetas, despensa y compra | PostgreSQL |
-| `recetas` | Platos, ingredientes y pasos | MongoDB |
+| `pantry` | Existencias y fechas de caducidad | PostgreSQL |
+| `shopping` | Lista de la compra; publica `ProductPurchasedEvent` | PostgreSQL |
+| `planner` | Calendario semanal; cruza recetas, despensa y compra | PostgreSQL |
+| `recipes` | Platos, ingredientes y pasos | MongoDB |
 
 - Solo la raíz de cada paquete es pública; los subpaquetes son internos.
 - La comunicación entre módulos prioriza los eventos de dominio.
 - Un test con `ApplicationModules.verify()` valida las fronteras.
-- `planificador` guarda el `recetaId` y consulta la API pública de `recetas`: no hay joins ni transacción común entre las dos bases de datos.
-- Propuesta: mantener el registro de eventos en PostgreSQL y evitar que `recetas` publique eventos críticos.
+- `planner` guarda el `recipeId` y consulta la API pública de `recipes`: no hay joins ni transacción común entre las dos bases de datos.
+- Propuesta: mantener el registro de eventos en PostgreSQL y evitar que `recipes` publique eventos críticos.
 
 ## Límites gratuitos
 
@@ -60,10 +65,10 @@ Consultados en las páginas oficiales el 2026-12-22. Conviene revisarlos antes d
 
 ## Hoja de ruta
 
-1. **Backend base:** proyecto Spring Boot y Modulith, PostgreSQL, y módulos `despensa` y `compra` conectados por eventos.
+1. **Backend base:** proyecto Spring Boot y Modulith, PostgreSQL, y módulos `pantry` y `shopping` conectados por eventos.
 2. **Frontend base:** PWA con las vistas de despensa y compra.
 3. **Despliegue temprano:** probar la aplicación real en el teléfono.
-4. **Ampliación:** `recetas` con MongoDB Atlas, `planificador` y lectura de tickets.
+4. **Ampliación:** `recipes` con MongoDB Atlas, `planner` y lectura de tickets.
 
 ## Alternativas descartadas
 

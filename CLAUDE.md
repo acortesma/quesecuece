@@ -1,0 +1,35 @@
+# Qué se cuece
+
+PWA that removes the mental load of home cooking: pantry, shopping list, recipes and weekly menus. Decisions, limits and roadmap: `docs/plan.md`.
+
+## Layout
+
+| Path | Content |
+|------|---------|
+| `backend/` | Java, Spring Boot, Spring Modulith |
+| `frontend/` | React, TypeScript, Vite, Tailwind CSS |
+| `docs/` | Plan and decisions, in Spanish |
+
+## Rules
+
+- Load `quesecuece-structure` before creating, moving or naming code.
+- Write everything inside `backend/` and `frontend/` in English: identifiers, comments, tests, API paths and logs. Only text shown to app users is in Spanish.
+- Write commits in English and `docs/` in Spanish.
+- Ship an API change and the screen that uses it in the same PR.
+- Use free tiers only; ask before adding a service that can charge.
+- This repository is public: never commit secrets, personal data or employer-internal content.
+- Do not edit the skills listed in `.claude/skills/THIRD_PARTY_LICENSES.txt`; put exceptions in `quesecuece-structure`.
+
+## Backend behavior
+
+- Load `spring-architecture` for transactions, error contract, security and adapters; use its defaults and ignore its company-specific rules.
+- Return `ProblemDetail` for every HTTP error.
+- Consume module events with `@ApplicationModuleListener`; it runs asynchronously in its own transaction, so make each listener idempotent and delegate to one use case.
+
+## Frontend collaboration
+
+The user reviews backend code confidently and is learning React.
+
+- Agree on the mobile sketch of a screen with the user before coding it.
+- Explain each React concept the first time it appears in the code.
+- Give every control an accessible name, and cover loading, empty and error states on every screen that fetches data.

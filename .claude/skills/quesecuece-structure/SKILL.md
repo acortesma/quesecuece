@@ -1,0 +1,82 @@
+---
+name: quesecuece-structure
+description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/ or frontend/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
+metadata:
+  version: "1.1"
+---
+
+# Quesecuece Structure
+
+## Hard Rules
+
+- Name top-level folders after the business domain; technical folders exist only inside a module or feature.
+- Use the module names `pantry`, `shopping`, `planner` and `recipes` in both backend and frontend.
+- Name everything in English, domain concepts included (`ProductPurchasedEvent`, `PantryContainer`).
+- Create a folder only when its first file exists.
+- This skill overrides any global skill on placement, naming and data ownership.
+
+## Backend
+
+Base package: `io.acm.quesecuece`.
+
+```text
+shopping/
+  ShoppingAPI.java              facade for other modules
+  ProductPurchasedEvent.java    published event
+  domain/{models,entities,repositories}/
+  application/{usecase,services}/
+  infra/inbound/rest/{controllers,dtos,mappers}/
+  infra/inbound/events/
+  infra/outbound/
+  config/
+```
+
+| Artifact | Folder | Naming |
+|----------|--------|--------|
+| Module facade, types in its signatures | module root | `{Module}API` |
+| Published event | module root | `*Event`, past tense |
+| Domain model, value object | `domain/models/` | domain name |
+| JPA entity or MongoDB document | `domain/entities/` | `*Entity`, `*Document` |
+| Repository | `domain/repositories/` | `*Repository` |
+| Business operation | `application/usecase/` | `*Usecase`, with `*Cmd`, `*Query`, `*Result` |
+| Logic reused by 2+ use cases | `application/services/` | `*Service` |
+| REST controller | `infra/inbound/rest/controllers/` | `*Controller` |
+| REST DTO | `infra/inbound/rest/dtos/` | `*Request`, `*Response` |
+| Listener of another module's event | `infra/inbound/events/` | `*Listener` |
+| Client of an external system | `infra/outbound/` | `*Client` |
+
+- Each module owns its entities and repositories; other modules never reference them.
+- Only the module root is public. Never declare a module `Type.OPEN` to silence a violation.
+- Dependencies between modules are undecided: ask the user before introducing one.
+- Every direct subpackage of the base package is a Modulith module, including `shared/`; add one only for code used by 2+ modules.
+- Keep the test that calls `ApplicationModules.verify()` passing.
+
+## Frontend
+
+```text
+src/
+  app/                          bootstrap, routes, layout
+  features/pantry/
+    PantryContainer.tsx         state and data
+    components/                 presentational, props only
+    hooks/
+    api/
+  shared/                       code used by 2+ features
+    ui/
+    api/
+```
+
+| Usage | Placement |
+|-------|-----------|
+| 1 feature | inside that feature |
+| 2+ features | `shared/` |
+| Uncertain future reuse | inside the feature; move it when the second consumer appears |
+
+- Allowed imports: `app` → `features`, `shared`; `features` → `shared`; `shared` → `shared` only.
+- A feature never imports another feature; compose features in `app/`.
+- Only containers and hooks fetch data or hold domain state; components in `components/` receive props.
+- Place each test next to the file it covers.
+
+## Vendored skills
+
+- `react-19`: ignore Server Components, `"use client"` and `"use server"`; the frontend is a Vite SPA.
