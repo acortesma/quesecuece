@@ -10,6 +10,16 @@ PWA that removes the mental load of home cooking: pantry, shopping list, recipes
 | `frontend/` | React, TypeScript, Vite, Tailwind CSS |
 | `docs/` | Plan and decisions, in Spanish |
 
+## Commands
+
+Run from `backend/`; every command except `test` needs Docker running.
+
+| Goal | Command |
+|------|---------|
+| All tests, as in CI | `./mvnw verify` |
+| Tests without Docker | `./mvnw test` |
+| Run locally with a disposable PostgreSQL | `./mvnw spring-boot:test-run` |
+
 ## Rules
 
 - Load `quesecuece-structure` before creating, moving or naming code.
