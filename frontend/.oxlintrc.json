@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "jsx-a11y", "import", "vitest", "oxc"],
+  "jsPlugins": ["eslint-plugin-boundaries"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "settings": {
+    "boundaries/include": ["src/**/*.{ts,tsx}"],
+    "boundaries/elements": [
+      { "type": "app", "pattern": "src/app" },
+      { "type": "feature", "pattern": "src/features/*" },
+      { "type": "shared", "pattern": "src/shared" }
+    ],
+    "import/resolver": {
+      "typescript": { "project": "./tsconfig.app.json" }
+    }
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "typescript/no-explicit-any": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css", "@testing-library/jest-dom/vitest"] }],
+    "boundaries/no-unknown-files": "error",
+    "boundaries/no-unknown-dependencies": "error",
+    "boundaries/dependencies": [
+      "error",
+      {
+        "default": "disallow",
+        "policies": [
+          {
+            "from": { "element": { "type": "app" } },
+            "allow": { "to": { "element": { "type": ["feature", "shared"] } } }
+          },
+          {
+            "from": { "element": { "type": "feature" } },
+            "allow": { "to": { "element": { "type": "shared" } } }
+          }
+        ]
+      }
+    ]
+  }
+}
