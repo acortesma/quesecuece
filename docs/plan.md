@@ -1,6 +1,6 @@
 # Qué se cuece: plan del proyecto
 
-Plan técnico para construir lo que describe la [visión del producto](vision.md). Última revisión: 2026-12-23. Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arriba.
+Plan técnico para construir lo que describen la [visión del producto](vision.md) y el detalle de cada etapa, en `docs/etapas/`. Última revisión: 2026-12-23. Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arriba.
 
 ## Objetivo
 
@@ -23,6 +23,7 @@ Aplicación móvil (PWA) para gestionar la alimentación doméstica: despensa, l
 | Repositorio | GitHub, público y único para backend y frontend | Decidido |
 | Estructura del código | Primero el dominio: módulos en el backend y Scope Rule en el frontend | Decidido |
 | Idioma | Código en inglés; `docs/` y textos de la app en español | Decidido |
+| Acceso | Cuenta de Google, limitada a los correos autorizados | Decidido |
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
 | Despliegue continuo | Al fusionar en `main`, desde la etapa 1 | Decidido |
 
@@ -30,7 +31,7 @@ Aplicación móvil (PWA) para gestionar la alimentación doméstica: despensa, l
 
 | Módulo | Responsabilidad | Persistencia |
 |---|---|---|
-| `household` (propuesto) | Casa y miembros; todos los datos pertenecen a una casa | PostgreSQL |
+| `household` | Casa y miembros; todos los datos pertenecen a una casa | PostgreSQL |
 | `pantry` | Productos con su estado o unidades, y preparados del congelador con raciones y fecha | PostgreSQL |
 | `shopping` | Lista de la compra; publica `ProductPurchasedEvent` | PostgreSQL |
 | `planner` | Calendario semanal; cruza recetas, despensa y compra | PostgreSQL |
@@ -80,8 +81,7 @@ La etapa 1 se divide en entregas pequeñas: la primera despliega una pantalla m�
 ## Por decidir
 
 - Dependencias entre módulos.
-- Acceso de los dos miembros a la casa.
-- Funcionamiento de la lista con mala cobertura y con dos personas marcando a la vez.
+- Solución técnica para marcar sin cobertura y enviar los cambios después.
 
 ## Alternativas descartadas
 

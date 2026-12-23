@@ -2,7 +2,7 @@
 
 **Qué se cuece** centraliza la cocina de una casa: qué hay, qué comprar, qué comer y qué preparar. Quita trabajo mental sin pedir mantenimiento a cambio.
 
-Este documento marca un rumbo, no requisitos cerrados. Última revisión: 2026-12-23.
+Este documento marca un rumbo, no requisitos cerrados. El detalle de cada etapa vive en `docs/etapas/`, empezando por la [etapa 1](etapas/1-lista-compartida.md). Última revisión: 2026-12-23.
 
 ## Problemas que resuelve
 
@@ -65,9 +65,9 @@ Plan semanal → lista de la compra → compra → despensa y congelador → coc
 - Se prepara repasando la despensa y eligiendo lo que hace falta.
 - Se separa por tienda y, más adelante, se ordena según sus pasillos.
 - Incluye también lo que no es comida, como papel de cocina o detergente, marcado como no comestible para que no aparezca al buscar qué cocinar.
-- Lo marcado como comprado pasa a la despensa.
+- Al terminar la compra, lo marcado pasa a la despensa.
 - Se pueden añadir productos imprevistos; al buscarlos se ve si ya hay en casa.
-- Debe funcionar con mala cobertura y con varias personas marcando a la vez.
+- Debe funcionar con mala cobertura, y todos los miembros pueden marcar.
 
 ### Comidas
 
@@ -103,7 +103,6 @@ La lista va primero porque se usa cada semana y llena la despensa sin trabajo ex
 
 | Etapa | Pregunta |
 |---|---|
-| 1 | Qué ocurre cuando un producto se compra en varias tiendas o no se encuentra |
 | 2 | Cómo pasa un producto a *queda poco* o *no hay* con el mínimo esfuerzo |
 | 2 | Cómo entran las sobras en el congelador en un par de toques |
 | 4 | Si se planifican comidas, cenas o ambas |
