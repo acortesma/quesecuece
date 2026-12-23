@@ -26,16 +26,7 @@ De momento, solo para una casa con dos personas. No se diseña para el público,
 
 Plan semanal → lista de la compra → compra → despensa y congelador → cocinar → siguiente plan.
 
-## Conceptos
-
-| Concepto | Qué es | Ejemplo |
-|---|---|---|
-| **Casa** | Grupo de personas que comparten todo lo demás | Casa principal |
-| **Despensa** | Los productos que se usan en casa, cada uno con su estado aproximado o, si interesa, sus unidades. Al gastarse no se borran: pasan a *no hay* | Huevos: queda poco |
-| **Congelador** | Preparados caseros, con raciones exactas y fecha | Lentejas: 3 raciones, 10 de diciembre |
-| **Lista de la compra** | Lo que hace falta comprar, separado por tienda | Huevos, en Mercadona |
-| **Comidas** | Recetario corto de la casa | Lentejas |
-| **Plan semanal** | Qué se come cada día | Martes: lentejas del congelador |
+Qué significa cada término: [conceptos](negocio/conceptos.md).
 
 ## Funcionalidades
 

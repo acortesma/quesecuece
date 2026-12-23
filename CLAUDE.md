@@ -1,6 +1,6 @@
 # Qué se cuece
 
-PWA that removes the mental load of home cooking: pantry, shopping list, recipes and weekly menus. Decisions, limits and roadmap: `docs/plan.md`.
+PWA that removes the mental load of home cooking: pantry, shopping list, recipes and weekly menus. Find any product rule or decision through [`docs/README.md`](docs/README.md).
 
 ## Layout
 
@@ -8,7 +8,7 @@ PWA that removes the mental load of home cooking: pantry, shopping list, recipes
 |------|---------|
 | `backend/` | Java, Spring Boot, Spring Modulith |
 | `frontend/` | React, TypeScript, Vite, Tailwind CSS |
-| `docs/` | Plan and decisions, in Spanish |
+| `docs/` | Product rules, decisions and stages, in Spanish |
 
 ## Commands
 
@@ -31,6 +31,7 @@ Frontend, from `frontend/`.
 ## Rules
 
 - Load `quesecuece-structure` before creating, moving or naming code.
+- Load `quesecuece-docs` before changing behavior or `docs/`; update the documentation in the same PR.
 - Write everything inside `backend/` and `frontend/` in English: identifiers, comments, tests, API paths and logs. Only text shown to app users is in Spanish.
 - Write commits in English and `docs/` in Spanish.
 - Ship an API change and the screen that uses it in the same PR.

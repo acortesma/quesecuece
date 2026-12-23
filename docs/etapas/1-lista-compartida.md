@@ -4,6 +4,8 @@ Sustituir la nota y WhatsApp por una lista de la compra compartida, organizada p
 
 Detalla la primera etapa de la [visión](../vision.md). Última revisión: 2026-12-23.
 
+Cada regla pasa a [`docs/negocio/`](../README.md#dónde-va-cada-cosa) en la PR que la implementa.
+
 **Señal de éxito:** un mes haciendo la compra sin la nota ni WhatsApp.
 
 ## Cómo se usa
