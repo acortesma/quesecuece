@@ -2,7 +2,7 @@
 name: quesecuece-structure
 description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/ or frontend/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Quesecuece Structure
@@ -10,7 +10,7 @@ metadata:
 ## Hard Rules
 
 - Name top-level folders after the business domain; technical folders exist only inside a module or feature.
-- Take module names from the `Módulos` table in `docs/plan.md` and use the same name in backend and frontend; ask the user before adding a module.
+- Take module names from the `Módulos` table in [`docs/tecnica/arquitectura.md`](../../../docs/tecnica/arquitectura.md#módulos) and use the same name in backend and frontend; ask the user before adding a module.
 - Name everything in English, domain concepts included (`ProductPurchasedEvent`, `PantryContainer`).
 - Create a folder only when its first file exists.
 - This skill overrides any global skill on placement, naming and data ownership.
