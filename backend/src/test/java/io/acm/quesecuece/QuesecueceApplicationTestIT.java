@@ -25,6 +25,7 @@ class QuesecueceApplicationTestIT {
 
     @Test
     void tryGetHealth_whenDatabaseIsAvailable_thenReturnUp() throws Exception {
+
         mockMvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
@@ -32,6 +33,7 @@ class QuesecueceApplicationTestIT {
 
     @Test
     void tryGet_whenPathDoesNotExist_thenReturnProblemDetail() throws Exception {
+
         mockMvc.perform(get("/api/unknown"))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))

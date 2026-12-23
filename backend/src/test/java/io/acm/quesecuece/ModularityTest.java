@@ -9,6 +9,7 @@ class ModularityTest {
 
     @Test
     void tryVerify_whenModulesAreAnalyzed_thenBoundariesAreRespected() {
+
         ApplicationModules.of(QuesecueceApplication.class).verify();
     }
 }

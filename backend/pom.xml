@@ -16,6 +16,8 @@
 
 	<properties>
 		<java.version>25</java.version>
+		<error-prone.version>2.54.0</error-prone.version>
+		<nullaway.version>0.14.4</nullaway.version>
 		<palantir-java-format.version>2.103.0</palantir-java-format.version>
 		<spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
 		<spring-modulith.version>2.2.0</spring-modulith.version>
@@ -95,6 +97,35 @@
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<configuration>
+							<!-- Error Prone only hosts NullAway. It also needs the flags in .mvn/jvm.config. -->
+							<compilerArgs combine.children="append">
+								<arg>-XDcompilePolicy=simple</arg>
+								<arg>--should-stop=ifError=FLOW</arg>
+								<arg>-Xplugin:ErrorProne -XepDisableAllChecks -Xep:NullAway:ERROR -XepOpt:NullAway:AnnotatedPackages=io.acm.quesecuece -XepOpt:NullAway:JSpecifyMode=true -XepOpt:NullAway:ExternalInitAnnotations=jakarta.persistence.Entity,jakarta.persistence.Embeddable,jakarta.persistence.MappedSuperclass</arg>
+							</compilerArgs>
+							<annotationProcessorPaths combine.children="append">
+								<path>
+									<groupId>com.google.errorprone</groupId>
+									<artifactId>error_prone_core</artifactId>
+									<version>${error-prone.version}</version>
+								</path>
+								<path>
+									<groupId>com.uber.nullaway</groupId>
+									<artifactId>nullaway</artifactId>
+									<version>${nullaway.version}</version>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-failsafe-plugin</artifactId>
 			</plugin>
 			<plugin>
@@ -107,6 +138,12 @@
 							<version>${palantir-java-format.version}</version>
 						</palantirJavaFormat>
 						<removeUnusedImports/>
+						<!-- Palantir has no option for this. Group 2 is the line break: Maven trims a literal one. -->
+						<replaceRegex>
+							<name>Blank line between a method signature and its body</name>
+							<searchRegex>^( *(?!(?:if|for|while|switch|try|catch|synchronized|do|else|return|throw|new|case|assert|yield|class|record|enum|interface)\b)(?![^\n(]*\b(?:class|record|enum|interface|new|return|else)\b)[\w&lt;@][\w&lt;&gt;\[\],.?&amp;@ ]*\((?:[^(){};]|\([^(){};]*\))*\)(?:\s+throws [\w.,\s]+)? \{)(\n)(?!\n| *\})</searchRegex>
+							<replacement>$1$2$2</replacement>
+						</replaceRegex>
 					</java>
 				</configuration>
 				<executions>

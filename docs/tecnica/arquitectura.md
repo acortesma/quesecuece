@@ -20,7 +20,9 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Idioma | Código en inglés; `docs/` y textos de la app en español | Decidido |
 | Acceso | Cuenta de Google, limitada a los correos autorizados | Decidido |
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
-| Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend | Decidido |
+| Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend. En Java, una línea en blanco separa la firma de cada método de su cuerpo | Decidido |
+| Capas del código | `ArchitectureTest` comprueba con ArchUnit las capas dentro de cada módulo | Decidido |
+| Nulos en Java | NullAway impide compilar si un valor puede ser nulo y no se declara con `@Nullable` | Decidido |
 | Seguridad del código | CodeQL analiza el código y Dependabot propone actualizar las dependencias | Decidido |
 | SonarQube Cloud | Se valora tras la primera funcionalidad, para duplicación, complejidad y cobertura | Aplazado |
 
@@ -36,7 +38,7 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 
 - Solo la raíz de cada paquete es pública; los subpaquetes son internos.
 - La comunicación entre módulos prioriza los eventos de dominio.
-- Un test con `ApplicationModules.verify()` valida las fronteras.
+- `ModularityTest` valida las fronteras entre módulos con `ApplicationModules.verify()`.
 - `planner` guarda el `recipeId` y consulta la API pública de `recipes`: no hay joins ni transacción común entre las dos bases de datos.
 - Propuesta: mantener el registro de eventos en PostgreSQL y evitar que `recipes` publique eventos críticos.
 
