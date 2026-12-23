@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class QuesecueceApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(QuesecueceApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(QuesecueceApplication.class, args);
+    }
 }

@@ -7,8 +7,8 @@ import org.springframework.modulith.core.ApplicationModules;
 @DisplayName("Modularity Tests")
 class ModularityTest {
 
-	@Test
-	void tryVerify_whenModulesAreAnalyzed_thenBoundariesAreRespected() {
-		ApplicationModules.of(QuesecueceApplication.class).verify();
-	}
+    @Test
+    void tryVerify_whenModulesAreAnalyzed_thenBoundariesAreRespected() {
+        ApplicationModules.of(QuesecueceApplication.class).verify();
+    }
 }

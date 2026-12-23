@@ -12,12 +12,13 @@ PWA that removes the mental load of home cooking: pantry, shopping list, recipes
 
 ## Commands
 
-Backend, from `backend/`; every command except `test` needs Docker running.
+Backend, from `backend/`; `verify` and `test-run` need Docker running.
 
 | Goal | Command |
 |------|---------|
 | All tests, as in CI | `./mvnw verify` |
 | Tests without Docker | `./mvnw test` |
+| Format the code | `./mvnw spotless:apply` |
 | Run locally with a disposable PostgreSQL | `./mvnw spring-boot:test-run` |
 
 Frontend, from `frontend/`.
@@ -25,7 +26,8 @@ Frontend, from `frontend/`.
 | Goal | Command |
 |------|---------|
 | Install dependencies | `npm ci` |
-| All checks, as in CI | `npm run lint && npm test && npm run build` |
+| All checks, as in CI | `npm run format:check && npm run lint && npm test && npm run build` |
+| Format the code | `npm run format` |
 | Run locally | `npm run dev` |
 
 ## Rules
