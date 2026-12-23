@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       backend: ${{ steps.diff.outputs.backend }}
+      frontend: ${{ steps.diff.outputs.frontend }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,14 +33,16 @@ jobs:
         run: |
           if [ -z "$BASE" ] || ! files=$(git -c core.quotePath=false diff --no-renames --name-only "$BASE...HEAD"); then
             echo "No base commit to compare with: running every job"
-            echo "backend=true" >> "$GITHUB_OUTPUT"
+            printf '%s=true\n' backend frontend >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if grep -qE '^(backend/|\.github/workflows/ci\.yml$)' <<< "$files"; then
-            echo "backend=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "backend=false" >> "$GITHUB_OUTPUT"
-          fi
+          for part in backend frontend; do
+            if grep -qE "^($part/|\.github/workflows/ci\.yml$)" <<< "$files"; then
+              echo "$part=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$part=false" >> "$GITHUB_OUTPUT"
+            fi
+          done
 
   backend:
     needs: changes
@@ -60,3 +63,25 @@ jobs:
           java-version: 25
           cache: maven
       - run: ./mvnw --batch-mode --no-transfer-progress verify
+
+  frontend:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.frontend != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
