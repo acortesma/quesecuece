@@ -1,6 +1,6 @@
 # Arquitectura
 
-Con qué se construye la app y cómo se organiza el código. Dónde se despliega y qué límites tiene: [infraestructura](infraestructura.md). Última revisión: 2026-12-23.
+Con qué se construye la app y cómo se organiza el código. Dónde se despliega y qué límites tiene: [infraestructura](infraestructura.md). Última revisión: 2026-12-24.
 
 ## Objetivos técnicos
 
@@ -20,6 +20,9 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Idioma | Código en inglés; `docs/` y textos de la app en español | Decidido |
 | Acceso | Cuenta de Google, limitada a los correos autorizados | Decidido |
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
+| Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend | Decidido |
+| Seguridad del código | CodeQL analiza el código y Dependabot propone actualizar las dependencias | Decidido |
+| SonarQube Cloud | Se valora tras la primera funcionalidad, para duplicación, complejidad y cobertura | Aplazado |
 
 ## Módulos
 
