@@ -6,6 +6,7 @@ import org.springframework.boot.SpringApplication;
 public class TestQuesecueceApplication {
 
     public static void main(String[] args) {
+
         SpringApplication.from(QuesecueceApplication::main)
                 .with(TestcontainersConfiguration.class)
                 .run(args);

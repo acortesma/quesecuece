@@ -44,6 +44,7 @@ Frontend, from `frontend/`.
 ## Backend behavior
 
 - Load `spring-architecture` for transactions, error contract, security and adapters; use its defaults and ignore its company-specific rules.
+- Mark what can be null with `@Nullable` from JSpecify; everything else is non-null and NullAway fails the build otherwise. Never suppress it without a comment that gives the reason.
 - Return `ProblemDetail` for every HTTP error.
 - Consume module events with `@ApplicationModuleListener`; it runs asynchronously in its own transaction, so make each listener idempotent and delegate to one use case.
 

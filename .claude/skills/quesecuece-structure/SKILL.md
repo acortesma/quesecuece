@@ -2,7 +2,7 @@
 name: quesecuece-structure
 description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/ or frontend/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
 metadata:
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Quesecuece Structure
@@ -49,7 +49,8 @@ shopping/
 - Only the module root is public. Never declare a module `Type.OPEN` to silence a violation.
 - Dependencies between modules are undecided: ask the user before introducing one.
 - Every direct subpackage of the base package is a Modulith module, including `shared/`; add one only for code used by 2+ modules.
-- Keep the test that calls `ApplicationModules.verify()` passing.
+- Allowed dependencies inside a module: `infra` → `application`, `domain`; `application` → `domain`; `domain` → none of them. Inbound adapters never use repositories.
+- Keep `ModularityTest` and `ArchitectureTest` passing; ask the user before relaxing a rule. When a placement rule here changes, change `ArchitectureTest` in the same PR.
 
 ## Frontend
 
