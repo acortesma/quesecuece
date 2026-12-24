@@ -2,7 +2,7 @@
 
 **Qué se cuece** centraliza la cocina de una casa: qué hay, qué comprar, qué comer y qué preparar. Quita trabajo mental sin pedir mantenimiento a cambio.
 
-Este documento marca un rumbo, no requisitos cerrados. El detalle de cada etapa vive en `docs/etapas/`, empezando por la [etapa 1](etapas/1-lista-compartida.md). Última revisión: 2026-12-23.
+Este documento marca un rumbo, no requisitos cerrados. El detalle de cada etapa vive en `docs/etapas/`, empezando por la [etapa 1](etapas/1-lista-compartida.md). Última revisión: 2026-12-24.
 
 ## Problemas que resuelve
 
@@ -18,7 +18,7 @@ De momento, solo para una casa con dos personas. No se diseña para el público,
 ## Principios
 
 1. **Sin mantenimiento:** los datos se actualizan como efecto de comprar, cocinar o planificar. Si la app obliga a llevar un inventario, ha fracasado.
-2. **Lo nuestro, no un catálogo:** un conjunto corto de productos y comidas propios, sin recetas exóticas ni listas globales.
+2. **Lo nuestro, no un catálogo:** la despensa y las comidas son un conjunto corto y propio, sin recetas exóticas. El catálogo de alimentos básicos solo da nombre a los productos: nadie tiene que recorrerlo ni mantenerlo.
 3. **Compartido:** todos los miembros de la casa ven y cambian lo mismo.
 4. **El plan orienta, no obliga:** se puede cambiar o saltar sin penalización.
 
@@ -42,7 +42,7 @@ Qué significa cada término: [conceptos](negocio/conceptos.md).
 - Esa cantidad es una referencia de lo comprado, no un inventario exacto.
 - Un producto puede pasar a **contarse por unidades** si interesa, por ejemplo «hamburguesas: 4». Es opcional, se activa producto a producto y viene desactivado.
 - En un producto contado, comprar suma, cocinar o un toque resta, y al llegar a cero pasa a *no hay*.
-- Los preparados del congelador siempre se cuentan, por raciones.
+- El congelador guarda preparados y también productos comprados. Siempre se cuenta, por paquetes o raciones.
 - Una compra puntual, como una tarta de cumpleaños, desaparece al gastarse, salvo que se guarde en la despensa.
 - Ingredientes y preparados se consultan juntos.
 
@@ -88,14 +88,14 @@ La lista va primero porque se usa cada semana y llena la despensa sin trabajo ex
 - Calorías e información nutricional.
 - Precios y gasto.
 - Lectura de tickets.
-- Fechas de caducidad, salvo la fecha de los preparados del congelador.
+- Fechas de caducidad, salvo la fecha de lo que se guarda en el congelador.
 
 ## Por concretar en cada etapa
 
+Lo pendiente de la etapa 2 está en [su documento](etapas/2-despensa-y-congelador.md#por-concretar).
+
 | Etapa | Pregunta |
 |---|---|
-| 2 | Cómo pasa un producto a *queda poco* o *no hay* con el mínimo esfuerzo |
-| 2 | Cómo entran las sobras en el congelador en un par de toques |
 | 4 | Si se planifican comidas, cenas o ambas |
 | 4 | Qué pasa al comer fuera o con invitados |
-| 5 | Qué se comparte entre varias casas y qué es propio de cada una |
+| 5 | Si las comidas y el plan son de la familia o de cada casa |

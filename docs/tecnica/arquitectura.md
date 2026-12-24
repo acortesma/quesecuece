@@ -30,12 +30,15 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 
 | Módulo | Responsabilidad | Persistencia |
 |---|---|---|
-| `household` | Casa y miembros; todos los datos pertenecen a una casa | PostgreSQL |
-| `pantry` | Productos con su estado o unidades, y preparados del congelador con raciones y fecha | PostgreSQL |
+| `household` | Familias, casas y miembros | PostgreSQL |
+| `catalog` | Productos básicos globales y productos propios de cada familia; evita nombres duplicados | PostgreSQL |
+| `pantry` | Estado o unidades de cada producto, su tienda habitual y el congelador, con paquetes o raciones y fecha | PostgreSQL |
 | `shopping` | Lista de la compra; publica `ProductPurchasedEvent` | PostgreSQL |
 | `planner` | Calendario semanal; cruza recetas, despensa y compra | PostgreSQL |
 | `recipes` | Platos, ingredientes y pasos | MongoDB |
 
+- A quién pertenece cada dato: el catálogo básico es global; los productos propios y los preparados, de la familia; la despensa, el congelador y la lista, de cada casa. Hasta la etapa 5 cada familia tiene una sola casa.
+- `pantry`, `shopping` y `recipes` guardan el identificador del producto, nunca su nombre.
 - Solo la raíz de cada paquete es pública; los subpaquetes son internos.
 - La comunicación entre módulos prioriza los eventos de dominio.
 - `ModularityTest` valida las fronteras entre módulos con `ApplicationModules.verify()`.
@@ -53,8 +56,8 @@ Las etapas son las de la [visión](../vision.md#etapas). Cada una incluye backen
 
 | Etapa | Alcance técnico |
 |---|---|
-| 1. Lista compartida | Esqueletos con CI, primer despliegue, casa con dos miembros, productos con tres estados y lista por tienda |
-| 2. Despensa y congelador | Unidades opcionales, preparados por raciones y avisos |
+| 1. Lista compartida | Esqueletos con CI, primer despliegue, casa con dos miembros, catálogo de productos, despensa con tres estados y lista por tienda |
+| 2. Despensa y congelador | Unidades opcionales, congelador con productos y preparados, y avisos |
 | 3. Comidas | `recipes` con MongoDB Atlas y cruce con la despensa |
 | 4. Plan semanal | `planner` y generación de la lista de la compra |
 | 5. Extras | IA, orden por pasillos y varias casas |
@@ -63,5 +66,6 @@ La etapa 1 se divide en entregas pequeñas: la primera despliega una pantalla m�
 
 ## Por decidir
 
-- Dependencias entre módulos.
+- Dependencias entre módulos, incluido cómo consultan los demás el catálogo.
+- Módulo que guarda los preparados, en la etapa 2.
 - Solución técnica para marcar sin cobertura y enviar los cambios después.

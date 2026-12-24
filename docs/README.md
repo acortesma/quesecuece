@@ -7,7 +7,7 @@ Punto de entrada: qué página responde a cada pregunta.
 | ¿Qué queremos construir y por qué? | [Visión](vision.md) |
 | ¿Qué significa un término? | [Conceptos](negocio/conceptos.md) |
 | ¿Cómo se comporta la app hoy? | `negocio/`, una página por actividad. Aún no hay ninguna: llegan con la primera funcionalidad |
-| ¿Qué hemos acordado y falta por construir? | [Etapa 1: lista compartida](etapas/1-lista-compartida.md) |
+| ¿Qué hemos acordado y falta por construir? | [Etapa 1: lista compartida](etapas/1-lista-compartida.md) y [etapa 2: despensa y congelador](etapas/2-despensa-y-congelador.md) |
 | ¿Con qué se construye y qué módulos hay? | [Arquitectura](tecnica/arquitectura.md) |
 | ¿Dónde se despliega y qué límites tiene? | [Infraestructura](tecnica/infraestructura.md) |
 | ¿Qué tareas hay pendientes? | [Issues](https://github.com/acortesma/quesecuece/issues) |
