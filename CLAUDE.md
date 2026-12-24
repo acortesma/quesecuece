@@ -40,7 +40,7 @@ Frontend, from `frontend/`.
 - Ship an API change and the screen that uses it in the same PR.
 - Use free tiers only; ask before adding a service that can charge.
 - This repository is public: never commit secrets, personal data or employer-internal content.
-- Do not edit the skills listed in `.claude/skills/THIRD_PARTY_LICENSES.txt`; put exceptions in `quesecuece-structure`.
+- When a skill in `.claude/skills/` does not fit this project, edit it instead of adding an exception elsewhere; if `THIRD_PARTY_LICENSES.txt` lists it, record the change there.
 
 ## Backend behavior
 
