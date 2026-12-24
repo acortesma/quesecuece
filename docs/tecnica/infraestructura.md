@@ -7,6 +7,7 @@ Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en 
 | Pieza | Decisión | Estado |
 |---|---|---|
 | Alojamiento del backend | Google Cloud Run, facturación por petición | Decidido |
+| Empaquetado del backend | Imagen de contenedor *distroless* con caché AOT de Java | Decidido |
 | Base de datos principal | Neon (PostgreSQL) | Decidido |
 | Base de datos de `recipes` | MongoDB Atlas, a partir de la etapa 3 | Decidido |
 | Alojamiento del frontend | Cloudflare Pages | Propuesto |
@@ -29,7 +30,29 @@ Consultados en las páginas oficiales el 2026-12-22. Conviene revisarlos antes d
 - **Cobros en Cloud Run:** requiere tarjeta y el tráfico de salida gratuito solo cubre Norteamérica. Configurar una alerta de presupuesto, un máximo de 1 instancia y la limpieza de imágenes antiguas.
 - **Memoria de la JVM:** partir de 1 GiB y `-XX:MaxRAMPercentage=50`, y ajustar con mediciones.
 - **Consumo de Neon:** configurar `minimumIdle=0` en Hikari para que la base de datos pueda suspenderse.
-- **Arranque en frío:** mostrar un estado de carga en la primera petición y activar el startup CPU boost.
+- **Arranque en frío:** usar la [caché AOT](#imagen-del-backend), mostrar un estado de carga en la primera petición y activar el startup CPU boost.
+
+## Imagen del backend
+
+Cloud Run despliega una imagen de contenedor, que se construye con [`backend/Dockerfile`](../../backend/Dockerfile). El frontend no la necesita: son archivos estáticos.
+
+**La imagen base** es *distroless* de Google, `gcr.io/distroless/java25-debian13:nonroot`: lleva Java Temurin 25 y un usuario sin privilegios, pero no shell ni gestor de paquetes.
+
+- Para entrar con una terminal en local existe la etiqueta `debug-nonroot`: `docker build --build-arg BASE=gcr.io/distroless/java25-debian13:debug-nonroot .`
+- Tendrá soporte hasta tres meses después de que salga Debian 14; entonces hay que cambiar la etiqueta.
+
+**La caché AOT** guarda en la imagen las clases ya cargadas y enlazadas, para que Java no repita ese trabajo en cada arranque. Se genera en una etapa previa de la construcción, arrancando la aplicación una vez sin base de datos.
+
+| Tiempo de arranque | 1 CPU | 2 CPU |
+|---|---|---|
+| Sin caché | 18-22 s | 7,4 s |
+| Con caché | 6,6-8,3 s | 4,2 s |
+
+Medido en local el 2026-12-24 con la base Temurin sobre Ubuntu; con *distroless* el arranque es similar. Son datos con 1 GiB de memoria, el esqueleto del backend y dos arranques por caso. Falta medirlo en Cloud Run.
+
+- **Comprobación en la CI:** construye la imagen, la arranca con PostgreSQL y falla si no puede usar la caché. En producción arrancaría igual, pero más lenta y sin avisar.
+- **Tamaño:** la caché añade unos 20 MiB, hasta unos 140 MiB comprimidos. Las versiones comparten las capas que no cambian.
+- **Pendiente:** probar con Bruno esa misma imagen, con el primer endpoint; publicarla y desplegarla, cuando existan las cuentas.
 
 ## Monitorización
 
@@ -50,6 +73,9 @@ Límites consultados el 2026-12-24 en los precios de [Google Cloud](https://clou
 
 ## Alternativas descartadas
 
+- **Imagen base Temurin:** sobre Ubuntu ocupa 181 MiB comprimida con nuestra aplicación y sobre UBI, 198, frente a los 139 de *distroless*. Alpine ocupa 144, pero usa otra librería base de C sin aportar nada a cambio.
+- **Crear la imagen con `spring-boot:build-image`:** evita el `Dockerfile`, pero oculta qué lleva la imagen y da menos control sobre su tamaño.
+- **Generar la caché AOT con base de datos:** ahorra menos de un segundo más y complica la construcción.
 - **Koyeb:** sus planes empiezan en 29 $ al mes.
 - **AWS Amplify:** el código de servidor corre en Node.js. Aprender AWS no es un objetivo.
 - **Supabase:** 500 MB y pausa tras una semana de inactividad.

@@ -63,6 +63,8 @@ jobs:
           java-version: 25
           cache: maven
       - run: ./mvnw --batch-mode --no-transfer-progress verify
+      - run: docker build --tag quesecuece .
+      - run: ./scripts/check-image.sh quesecuece
 
   frontend:
     needs: changes
