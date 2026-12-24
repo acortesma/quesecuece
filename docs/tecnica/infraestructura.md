@@ -1,6 +1,6 @@
 # Infraestructura
 
-Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en el MVP:** solo capas gratuitas. Última revisión: 2026-12-23.
+Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en el MVP:** solo capas gratuitas. Última revisión: 2026-12-24.
 
 ## Decisiones
 
@@ -31,6 +31,23 @@ Consultados en las páginas oficiales el 2026-12-22. Conviene revisarlos antes d
 - **Consumo de Neon:** configurar `minimumIdle=0` en Hikari para que la base de datos pueda suspenderse.
 - **Arranque en frío:** mostrar un estado de carga en la primera petición y activar el startup CPU boost.
 
+## Monitorización
+
+Decidida y pendiente de montar con el primer despliegue. El objetivo es enterarse de los errores y de cualquier riesgo de cobro, sin paneles.
+
+| Qué vigilar | Herramienta | Capa gratuita |
+|---|---|---|
+| Errores y logs del backend | Google Cloud Logging y Error Reporting, incluidos con Cloud Run | 50 GiB de logs al mes, guardados 30 días; Error Reporting no se cobra |
+| Errores del frontend en los iPhone | Sentry | 5.000 errores al mes, 30 días, 1 usuario y avisos por correo |
+| Gasto | Alerta de presupuesto de Google Cloud | Incluida |
+| Que un despliegue funciona | [Bruno en `prod`](desarrollo.md#cuándo-se-ejecuta-bruno) | Sin coste |
+
+Límites consultados el 2026-12-24 en los precios de [Google Cloud](https://cloud.google.com/stackdriver/pricing) y [Sentry](https://sentry.io/pricing/).
+
+- **Sin vigilantes periódicos que consulten la base de datos**, como UptimeRobot sobre `/actuator/health`. Neon se suspende tras 5 minutos sin uso; una llamada cada 5 minutos la mantendría despierta unas 180 CU-h al mes, según una estimación con el tamaño mínimo, y el plan gratuito da 100.
+- **Privacidad:** a Sentry no se envían correos, nombres ni el contenido de la lista.
+- **Por confirmar al desplegar:** cómo avisa Google Cloud por correo de un error nuevo.
+
 ## Alternativas descartadas
 
 - **Koyeb:** sus planes empiezan en 29 $ al mes.
@@ -38,3 +55,4 @@ Consultados en las páginas oficiales el 2026-12-22. Conviene revisarlos antes d
 - **Supabase:** 500 MB y pausa tras una semana de inactividad.
 - **Railway y Render:** 512 MB de RAM. Railway queda como alternativa sin tarjeta.
 - **Oracle Cloud:** exige administrar el servidor y puede reclamarlo por inactividad.
+- **Grafana Cloud:** capa gratuita amplia, pero otra cuenta para ver casi lo mismo que ofrece Google Cloud.
