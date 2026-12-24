@@ -20,7 +20,7 @@ Backend, from `backend/`; `verify`, `test-run` and the image need Docker running
 | Tests without Docker | `./mvnw test` |
 | Format the code | `./mvnw spotless:apply` |
 | Run locally with a disposable PostgreSQL | `./mvnw spring-boot:test-run` |
-| Build and check the deployable image | `./mvnw package && docker build --tag quesecuece . && ./scripts/check-image.sh quesecuece` |
+| Build and check the deployable image | `./mvnw clean package && docker build --tag quesecuece . && ./scripts/check-image.sh quesecuece` |
 
 Frontend, from `frontend/`.
 

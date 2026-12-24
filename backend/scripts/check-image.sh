@@ -35,7 +35,7 @@ docker run --detach --name "$name-app" --network "$name" --memory 1g \
 
 for _ in {1..120}; do
   [ "$(docker inspect --format '{{.State.Running}}' "$name-app")" = true ] || break
-  address=$(docker port "$name-app" "$port" | head -n 1)
+  address=$(docker port "$name-app" "$port" 2> /dev/null | head -n 1) || break
   if curl --silent --fail --max-time 2 --output /dev/null "http://$address/actuator/health"; then
     docker logs "$name-app" 2>&1 | grep 'Started ' || true
     echo "OK: $image is healthy and uses the AOT cache"
