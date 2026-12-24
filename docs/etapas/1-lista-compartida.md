@@ -2,7 +2,7 @@
 
 Sustituir la nota y WhatsApp por una lista de la compra compartida, organizada por tiendas y conectada con la despensa.
 
-Detalla la primera etapa de la [visión](../vision.md). Última revisión: 2026-12-23.
+Detalla la primera etapa de la [visión](../vision.md). Última revisión: 2026-12-24.
 
 Cada regla pasa a [`docs/negocio/`](../README.md#dónde-va-cada-cosa) en la PR que la implementa.
 
@@ -15,7 +15,11 @@ Cada regla pasa a [`docs/negocio/`](../README.md#dónde-va-cada-cosa) en la PR q
 3. **En la tienda:** se despliega su sección y se marca lo que se compra. Se puede abrir cualquier otra sección, en una o varias tiendas seguidas.
 4. **Al terminar:** se pulsa «Terminar compra». Lo comprado pasa a la despensa como *hay* y lo no encontrado sigue en la lista.
 
-## Pantalla de la lista
+## Pantallas
+
+Dos pestañas, **Lista** y **Despensa**. La referencia visual es la [maqueta navegable](https://claude.ai/artifact/N8BgFPWaWGPb7S62tSbX75), de acceso privado. Si no coincide con este documento, manda el documento.
+
+### Pantalla de la lista
 
 ```text
 [ + Añadir a la lista...          ]
@@ -38,7 +42,21 @@ Cada regla pasa a [`docs/negocio/`](../README.md#dónde-va-cada-cosa) en la PR q
 [       Terminar compra (4)       ]
 ```
 
-La referencia visual es la [maqueta navegable](https://claude.ai/artifact/N8BgFPWaWGPb7S62tSbX75), de acceso privado. Si no coincide con este documento, manda el documento.
+### Pantalla de la despensa
+
+```text
+[ Buscar o añadir...              ]
+[ Solo lo que falta o queda poco  ]
+
+Aceite de oliva    [ Añadir ]      ···
+◐ Queda poco
+Arroz              [ En la lista ] ···
+◐ Queda poco
+Atún               [ Añadir ]      ···
+○ No hay
+Lentejas           [ Añadir ]      ···
+● Hay en casa
+```
 
 ## Reglas acordadas
 
@@ -50,7 +68,8 @@ La referencia visual es la [maqueta navegable](https://claude.ai/artifact/N8BgFP
 - Los productos se ordenan alfabéticamente dentro de cada tienda y en las sugerencias al añadir.
 - Admite productos que no son comida.
 - La cantidad es un número opcional, sin unidad: según el producto puede indicar piezas, peso o envases. Se elige con una rueda, como la del temporizador del iPhone.
-- Un producto nuevo entra como puntual en «Cualquier tienda», sin preguntar nada más. Después se puede cambiar su tienda o guardarlo en la despensa.
+- Lo que no está en la despensa, sea del catálogo o nuevo, entra como puntual en «Cualquier tienda», sin preguntar nada más. Después se puede elegir su tienda o guardarlo en la despensa.
+- En las opciones de un producto de la lista se cambia la cantidad o se quita de la lista.
 
 ### Compra
 
@@ -65,14 +84,28 @@ La referencia visual es la [maqueta navegable](https://claude.ai/artifact/N8BgFP
 ### Tiendas
 
 - Cada tienda es una sección desplegable. Se pueden crear todas las que hagan falta.
-- La tienda es un dato del producto: se asigna una vez y se recuerda. Si se cambia, la nueva pasa a ser la habitual; no hay cambios de tienda por una sola compra.
+- Cada casa asigna una vez la tienda habitual de un producto y se recuerda. Se cambia en su ficha de la despensa y la nueva pasa a ser la habitual; no hay cambios de tienda por una sola compra.
 - Lo que no tiene tienda, o da igual dónde comprarlo, aparece una sola vez en «Cualquier tienda». Así no se compra dos veces.
 - La sección indica dónde se suele comprar un producto. Si no está y se compra en otra tienda, se marca en su sección de siempre.
 
 ### Despensa
 
-- Los productos tienen tres estados: *hay*, *queda poco* y *no hay*.
-- Una compra puntual desaparece al gastarse, salvo que se guarde en la despensa.
+- Los productos tienen tres estados: *hay*, *queda poco* y *no hay*. Al tocar un producto pasa al siguiente.
+- Los productos se ordenan alfabéticamente.
+- Cada producto tiene un botón para añadirlo a la lista. Cambiar el estado nunca lo añade por sí solo: que algo se acabe no significa que se quiera volver a comprar.
+- Un filtro deja solo lo que falta o queda poco. Lo que cambie de estado sigue a la vista mientras el filtro esté puesto.
+- La ficha de un producto permite cambiar su tienda habitual o quitarlo de la despensa. Si estaba en la lista, sigue en ella como puntual.
+- Una compra puntual sale de la despensa al llegar a *no hay*, salvo que se guarde como producto habitual. Se puede deshacer.
+- **Carga inicial:** con la despensa vacía se pega la nota actual, un producto por línea. Todo entra como *hay* y después se cambia lo que falte.
+
+### Productos y catálogo
+
+- Hay un **catálogo global** de alimentos básicos, iguales para todos, como huevos o pepinos. Es una lista corta que mantenemos nosotros y no se edita desde la app.
+- Lo que se escribe y no está en el catálogo se crea como **producto propio** de la familia, por ejemplo «Tarta de Marta». Ninguna otra familia lo ve.
+- La despensa y la lista de cada casa apuntan al mismo producto; no guardan cada una su texto. Las recetas harán lo mismo.
+- Al buscar sale primero lo de la despensa y después lo del catálogo.
+- Al comparar nombres se ignoran mayúsculas, tildes y espacios de más: «platanos» es «Plátanos».
+- Si un nombre nuevo se parece mucho a otro, por singular, plural o una errata, la app pregunta «¿Es Tomates?» antes de crearlo. Nunca los une en silencio.
 
 ### Uso en la tienda
 
@@ -88,17 +121,8 @@ La referencia visual es la [maqueta navegable](https://claude.ai/artifact/N8BgFP
 
 - Cada miembro entra con su cuenta de Google. Solo se admiten los correos autorizados; no hay registro ni contraseñas propias.
 
-## Se decide al diseñar la despensa
-
-La maqueta de la despensa se prepara antes de programar su pantalla.
-
-| Tema | Situación |
-|---|---|
-| Dónde se cambia la tienda de un producto | Previsto en su ficha de la despensa. En la maqueta está, de forma provisional, en las opciones del producto en la lista |
-| Carga inicial de la despensa | Sin definir |
-
 ## Fuera de esta etapa
 
-- Unidades en la despensa, congelador y avisos: etapa 2.
+- Unidades en la despensa, preparados, congelador y avisos: [etapa 2](2-despensa-y-congelador.md).
 - Unidad de la cantidad, como peso o envases: más adelante, sin etapa asignada.
 - Orden según el recorrido de la tienda y varias casas: etapa 5. Para el orden hay dos opciones: colocarlo a mano y recordarlo por producto y tienda, o aprenderlo del orden en que se marca.
