@@ -68,7 +68,7 @@ Lentejas           [ Añadir ]      ···
 - Los productos se ordenan alfabéticamente dentro de cada tienda y en las sugerencias al añadir.
 - Admite productos que no son comida.
 - La cantidad es un número opcional, sin unidad: según el producto puede indicar piezas, peso o envases. Se elige con una rueda, como la del temporizador del iPhone.
-- Lo que no está en la despensa, sea del catálogo o nuevo, entra como puntual en «Cualquier tienda», sin preguntar nada más. Después se puede elegir su tienda o guardarlo en la despensa.
+- Todo lo que se añade es algo que se suele tener. Si no estaba en la despensa, entra también en ella como *no hay*, y en la lista aparece en «Cualquier tienda» hasta que se elija otra. No hay compras puntuales: lo ocasional no se apunta.
 - En las opciones de un producto de la lista se cambia la cantidad o se quita de la lista.
 
 ### Compra
@@ -94,16 +94,15 @@ Lentejas           [ Añadir ]      ···
 - Los productos se ordenan alfabéticamente.
 - Cada producto tiene un botón para añadirlo a la lista. Cambiar el estado nunca lo añade por sí solo: que algo se acabe no significa que se quiera volver a comprar.
 - Un filtro deja solo lo que falta o queda poco. Lo que cambie de estado sigue a la vista mientras el filtro esté puesto.
-- La ficha de un producto permite cambiar su tienda habitual o quitarlo de la despensa. Si estaba en la lista, sigue en ella como puntual.
-- Una compra puntual sale de la despensa al llegar a *no hay*, salvo que se guarde como producto habitual. Se puede deshacer.
+- La ficha de un producto permite cambiar su tienda habitual o quitarlo de la despensa. Al quitarlo sale también de la lista. Se puede deshacer.
 - **Carga inicial:** con la despensa vacía se pega la nota actual, un producto por línea. Todo entra como *hay* y después se cambia lo que falte.
 
 ### Productos y catálogo
 
 - Hay un **catálogo global** de alimentos básicos, iguales para todos, como huevos o pepinos. Es una lista corta que mantenemos nosotros y no se edita desde la app.
-- Lo que se escribe y no está en el catálogo se crea como **producto propio** de la familia, por ejemplo «Tarta de Marta». Ninguna otra familia lo ve.
+- Lo que se escribe y no está en el catálogo se crea como **producto propio** de la familia, por ejemplo «Kéfir de cabra». Ninguna otra familia lo ve.
 - La despensa y la lista de cada casa apuntan al mismo producto; no guardan cada una su texto. Las recetas harán lo mismo.
-- Al buscar sale primero lo de la despensa y después lo del catálogo.
+- Al buscar sale primero lo de la despensa y después lo del catálogo. La búsqueda funciona sin cobertura.
 - Al comparar nombres se ignoran mayúsculas, tildes y espacios de más: «platanos» es «Plátanos».
 - Si un nombre nuevo se parece mucho a otro, por singular, plural o una errata, la app pregunta «¿Es Tomates?» antes de crearlo. Nunca los une en silencio.
 
