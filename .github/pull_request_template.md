@@ -1,10 +1,10 @@
-<!-- What changes and why, in one or two sentences. -->
+<!-- Qué cambia y por qué, en una o dos frases. El título va en inglés. -->
 
-## Review first
+## Qué revisar primero
 
-## Out of scope
+## Fuera de alcance
 
-## Checks
+## Comprobaciones
 
-- [ ] Tests cover the change, or there is no behavior to test.
-- [ ] `docs/` describes the new behavior or decision, or nothing in it changed.
+- [ ] Los tests cubren el cambio, o no hay comportamiento que probar.
+- [ ] `docs/` describe el nuevo comportamiento o decisión, o no cambia nada de lo que recoge.
