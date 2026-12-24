@@ -1,8 +1,8 @@
 ---
 name: quesecuece-structure
-description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/ or frontend/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
+description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/, frontend/ or api-tests/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
 metadata:
-  version: "1.4"
+  version: "1.5"
 ---
 
 # Quesecuece Structure
@@ -76,7 +76,19 @@ src/
 - Allowed imports: `app` → `features`, `shared`; `features` → `shared`; `shared` → `shared` only.
 - A feature never imports another feature; compose features in `app/`.
 - Only containers and hooks fetch data or hold domain state; components in `components/` receive props.
-- Place each test next to the file it covers.
+- Place each component or hook test next to the file it covers.
+- Declare the Zod schema of each API response in the `api/` folder of its feature and infer the TypeScript type from it; never write the type or the JSON Schema by hand.
+
+## Tests across backend and frontend
+
+Purpose of each tool: [`docs/tecnica/desarrollo.md`](../../../docs/tecnica/desarrollo.md).
+
+| Test | Placement |
+|------|-----------|
+| Bruno request | `api-tests/{module}/` |
+| Bruno environment | `api-tests/environments/`: `local`, `ci`, `prod`; never store secrets in them |
+| JSON Schema generated from Zod | `api-tests/contracts/`, ignored by Git |
+| Playwright journey | `frontend/e2e/{journey}.spec.ts` |
 
 ## Vendored skills
 
