@@ -2,7 +2,7 @@
 name: quesecuece-docs
 description: "Defines where each piece of quesecuece documentation lives and when it changes: current product rules, agreed but unbuilt stages, and technical decisions. Use it whenever app behavior changes or a product or technical decision is made, even if the user does not mention documentation. Trigger: implementing or changing a feature, agreeing a rule, planning a stage, editing docs/, or looking for a product rule."
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Quesecuece Docs
@@ -26,6 +26,7 @@ metadata:
 | Rule agreed and not built | `docs/etapas/<n>-<nombre>.md` |
 | Product direction | [`docs/vision.md`](../../../docs/vision.md) |
 | Stack, modules, code decisions | [`docs/tecnica/arquitectura.md`](../../../docs/tecnica/arquitectura.md) |
+| Development flow, test strategy, environments | [`docs/tecnica/desarrollo.md`](../../../docs/tecnica/desarrollo.md) |
 | Hosting, limits, accounts | [`docs/tecnica/infraestructura.md`](../../../docs/tecnica/infraestructura.md) |
 | Pending task | GitHub issue |
 
