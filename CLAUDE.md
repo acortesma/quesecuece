@@ -36,7 +36,7 @@ Frontend, from `frontend/`.
 - Load `quesecuece-structure` before creating, moving or naming code.
 - Load `quesecuece-docs` before changing behavior or `docs/`; update the documentation in the same PR.
 - Write everything inside `backend/` and `frontend/` in English: identifiers, comments, tests, API paths and logs. Only text shown to app users is in Spanish.
-- Write commits in English and `docs/` in Spanish.
+- Write commits and the titles of issues and pull requests in English; write their bodies and `docs/` in Spanish.
 - Ship an API change and the screen that uses it in the same PR.
 - Use free tiers only; ask before adding a service that can charge.
 - This repository is public: never commit secrets, personal data or employer-internal content.

@@ -17,7 +17,7 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Frontend | React, TypeScript, Vite, `vite-plugin-pwa` y Tailwind CSS | Según el plan inicial |
 | Repositorio | GitHub, público y único para backend y frontend | Decidido |
 | Estructura del código | Primero el dominio: módulos en el backend y Scope Rule en el frontend | Decidido |
-| Idioma | Código en inglés; `docs/` y textos de la app en español | Decidido |
+| Idioma | Código, commits y títulos de issues y PR en inglés; `docs/`, cuerpo de issues y PR y textos de la app en español | Decidido |
 | Acceso | Cuenta de Google, limitada a los correos autorizados | Decidido |
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
 | Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend. En Java, una línea en blanco separa la firma de cada método de su cuerpo | Decidido |
