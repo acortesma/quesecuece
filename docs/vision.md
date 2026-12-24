@@ -42,9 +42,9 @@ Qué significa cada término: [conceptos](negocio/conceptos.md).
 - Esa cantidad es una referencia de lo comprado, no un inventario exacto.
 - Un producto puede pasar a **contarse por unidades** si interesa, por ejemplo «hamburguesas: 4». Es opcional, se activa producto a producto y viene desactivado.
 - En un producto contado, comprar suma, cocinar o un toque resta, y al llegar a cero pasa a *no hay*.
-- El congelador guarda preparados y también productos comprados. Siempre se cuenta, por paquetes o raciones.
-- Una compra puntual, como una tarta de cumpleaños, desaparece al gastarse, salvo que se guarde en la despensa.
-- Ingredientes y preparados se consultan juntos.
+- Los preparados, como unas carillas, se cuentan por raciones y se consultan junto a los productos.
+- Lo congelado no es una lista aparte: un producto o un preparado puede llevar la fecha en que se congeló.
+- Lo que se compra de forma ocasional, como un capricho, no se apunta.
 
 ### Avisos
 
@@ -57,7 +57,7 @@ Qué significa cada término: [conceptos](negocio/conceptos.md).
 - Se separa por tienda y, más adelante, se ordena según sus pasillos.
 - Incluye también lo que no es comida, como papel de cocina o detergente, marcado como no comestible para que no aparezca al buscar qué cocinar.
 - Al terminar la compra, lo marcado pasa a la despensa.
-- Se pueden añadir productos imprevistos; al buscarlos se ve si ya hay en casa.
+- Se puede añadir algo en cualquier momento; al buscarlo se ve si ya hay en casa.
 - Debe funcionar con mala cobertura, y todos los miembros pueden marcar.
 
 ### Comidas
@@ -88,7 +88,7 @@ La lista va primero porque se usa cada semana y llena la despensa sin trabajo ex
 - Calorías e información nutricional.
 - Precios y gasto.
 - Lectura de tickets.
-- Fechas de caducidad, salvo la fecha de lo que se guarda en el congelador.
+- Fechas de caducidad, salvo la fecha en que se congeló algo.
 
 ## Por concretar en cada etapa
 
