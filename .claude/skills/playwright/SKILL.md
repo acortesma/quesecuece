@@ -4,6 +4,7 @@ description: >
   Playwright E2E testing patterns.
   Trigger: When writing E2E tests - Page Objects, selectors, MCP workflow.
 license: Apache-2.0
+# Modified from the original: see ../THIRD_PARTY_LICENSES.txt
 metadata:
   author: gentleman-programming
   version: "1.1"
@@ -34,19 +35,17 @@ metadata:
 ## File Structure
 
 ```
-tests/
-├── base-page.ts              # Parent class for ALL pages
-├── helpers.ts                # Shared utilities
-└── {page-name}/
-    ├── {page-name}-page.ts   # Page Object Model
-    ├── {page-name}.spec.ts   # ALL tests here (NO separate files!)
-    └── {page-name}.md        # Test documentation
+e2e/
+├── base-page.ts          # Parent class for ALL pages
+├── helpers.ts            # Shared utilities
+├── {page-name}-page.ts   # Page Object Model, one per page
+└── {journey}.spec.ts     # One file per user journey, even if it crosses pages
 ```
 
 **File Naming:**
-- ✅ `sign-up.spec.ts` (all sign-up tests)
+- ✅ `sign-up.spec.ts` (all tests of the sign-up journey)
 - ✅ `sign-up-page.ts` (page object)
-- ✅ `sign-up.md` (documentation)
+- ❌ `sign-up.md` (WRONG - the test names document the journey)
 - ❌ `sign-up-critical-path.spec.ts` (WRONG - no separate files)
 - ❌ `sign-up-validation.spec.ts` (WRONG)
 
@@ -96,7 +95,6 @@ export class BasePage {
 
   async goto(path: string): Promise<void> {
     await this.page.goto(path);
-    await this.page.waitForLoadState("networkidle");
   }
 
   // Common methods go here (see Refactoring Guidelines)
@@ -150,8 +148,8 @@ export class LoginPage extends BasePage {
 
 ```typescript
 // ✅ GOOD: Reuse existing page objects
-import { SignInPage } from "../sign-in/sign-in-page";
-import { HomePage } from "../home/home-page";
+import { SignInPage } from "./sign-in-page";
+import { HomePage } from "./home-page";
 
 test("User can sign up and login", async ({ page }) => {
   const signUpPage = new SignUpPage(page);
@@ -172,7 +170,7 @@ export class SignUpPage extends BasePage {
 ```
 
 **Guidelines:**
-- Check `tests/` for existing page objects first
+- Check `e2e/` for existing page objects first
 - Import and reuse existing pages
 - Create page objects only when page doesn't exist
 - If test requires multiple pages, ensure all page objects exist (create if needed)
@@ -239,7 +237,7 @@ import { LoginPage } from "./login-page";
 
 test.describe("Login", () => {
   test("User can login successfully",
-    { tag: ["@critical", "@e2e", "@login", "@LOGIN-E2E-001"] },
+    { tag: ["@critical", "@e2e", "@login"] },
     async ({ page }) => {
       const loginPage = new LoginPage(page);
 
@@ -256,56 +254,6 @@ test.describe("Login", () => {
 - Priority: `@critical`, `@high`, `@medium`, `@low`
 - Type: `@e2e`
 - Feature: `@signup`, `@signin`, `@dashboard`
-- Test ID: `@SIGNUP-E2E-001`, `@LOGIN-E2E-002`
-
-## Test Documentation Format ({page-name}.md)
-
-```markdown
-### E2E Tests: {Feature Name}
-
-**Suite ID:** `{SUITE-ID}`
-**Feature:** {Feature description}
-
----
-
-## Test Case: `{TEST-ID}` - {Test case title}
-
-**Priority:** `{critical|high|medium|low}`
-
-**Tags:**
-- type → @e2e
-- feature → @{feature-name}
-
-**Description/Objective:** {Brief description}
-
-**Preconditions:**
-- {Prerequisites for test to run}
-- {Required data or state}
-
-### Flow Steps:
-1. {Step 1}
-2. {Step 2}
-3. {Step 3}
-
-### Expected Result:
-- {Expected outcome 1}
-- {Expected outcome 2}
-
-### Key verification points:
-- {Assertion 1}
-- {Assertion 2}
-
-### Notes:
-- {Additional considerations}
-```
-
-**Documentation Rules:**
-- ❌ NO general test running instructions
-- ❌ NO file structure explanations
-- ❌ NO code examples or tutorials
-- ❌ NO troubleshooting sections
-- ✅ Focus ONLY on specific test case
-- ✅ Keep under 60 lines when possible
 
 ## Commands
 
@@ -314,7 +262,7 @@ npx playwright test                    # Run all
 npx playwright test --grep "login"     # Filter by name
 npx playwright test --ui               # Interactive UI
 npx playwright test --debug            # Debug mode
-npx playwright test tests/login/       # Run specific folder
+npx playwright test e2e/login.spec.ts  # Run one journey
 ```
 
 ## Keywords

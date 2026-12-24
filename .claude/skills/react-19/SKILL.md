@@ -4,6 +4,7 @@ description: >
   React 19 patterns with React Compiler.
   Trigger: When writing React components - no useMemo/useCallback needed.
 license: Apache-2.0
+# Modified from the original: see ../THIRD_PARTY_LICENSES.txt
 metadata:
   author: gentleman-programming
   version: "1.0"
@@ -40,29 +41,6 @@ import React from "react";
 import * as React from "react";
 ```
 
-## Server Components First
-
-```typescript
-// ✅ Server Component (default) - no directive
-export default async function Page() {
-  const data = await fetchData();
-  return <ClientComponent data={data} />;
-}
-
-// ✅ Client Component - only when needed
-"use client";
-export function Interactive() {
-  const [state, setState] = useState(false);
-  return <button onClick={() => setState(!state)}>Toggle</button>;
-}
-```
-
-## When to use "use client"
-
-- useState, useEffect, useRef, useContext
-- Event handlers (onClick, onChange)
-- Browser APIs (window, localStorage)
-
 ## use() Hook
 
 ```typescript
@@ -87,22 +65,22 @@ function Theme({ showTheme }) {
 ## Actions & useActionState
 
 ```typescript
-"use server";
-async function submitForm(formData: FormData) {
-  await saveToDatabase(formData);
-  revalidatePath("/");
-}
-
-// With pending state
 import { useActionState } from "react";
 
+// Receives the previous state first; returns the next state
+async function submitForm(_previous: string | null, formData: FormData) {
+  const response = await fetch("/api/items", { method: "POST", body: formData });
+  return response.ok ? null : "Could not save";
+}
+
 function Form() {
-  const [state, action, isPending] = useActionState(submitForm, null);
+  const [error, action, isPending] = useActionState(submitForm, null);
   return (
     <form action={action}>
       <button disabled={isPending}>
         {isPending ? "Saving..." : "Save"}
       </button>
+      {error && <p role="alert">{error}</p>}
     </form>
   );
 }
@@ -121,4 +99,4 @@ const Input = forwardRef((props, ref) => <input ref={ref} {...props} />);
 ```
 
 ## Keywords
-react, react 19, compiler, useMemo, useCallback, server components, use hook
+react, react 19, compiler, useMemo, useCallback, use hook

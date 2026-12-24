@@ -4,6 +4,7 @@ description: >
   TypeScript strict patterns and best practices.
   Trigger: When writing TypeScript code - types, interfaces, generics.
 license: Apache-2.0
+# Modified from the original: see ../THIRD_PARTY_LICENSES.txt
 metadata:
   author: gentleman-programming
   version: "1.0"
@@ -50,6 +51,19 @@ interface Admin extends User {
 interface User {
   address: { street: string; city: string };  // NO!
 }
+```
+
+## Types from a Runtime Schema
+
+When a schema validates the data at runtime, infer the type from it and never write that type by hand. The two patterns above apply only to types without a schema.
+
+```typescript
+const productSchema = z.object({
+  name: z.string(),
+  unit: z.enum(["gram", "piece"]),
+});
+
+type Product = z.infer<typeof productSchema>;
 ```
 
 ## Never Use `any`

@@ -2,7 +2,7 @@
 name: quesecuece-structure
 description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/, frontend/ or api-tests/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
 metadata:
-  version: "1.5"
+  version: "1.6"
 ---
 
 # Quesecuece Structure
@@ -47,7 +47,7 @@ shopping/
 
 - Each module owns its entities and repositories; other modules never reference them.
 - Only the module root is public. Never declare a module `Type.OPEN` to silence a violation.
-- Dependencies between modules are undecided: ask the user before introducing one.
+- Any module may query `CatalogAPI`; ask the user before introducing any other dependency between modules.
 - Every direct subpackage of the base package is a Modulith module, including `shared/`; add one only for code used by 2+ modules.
 - Allowed dependencies inside a module: `infra` → `application`, `domain`; `application` → `domain`; `domain` → none of them. Inbound adapters never use repositories.
 - Keep `ModularityTest` and `ArchitectureTest` passing; ask the user before relaxing a rule. When a placement rule here changes, change `ArchitectureTest` in the same PR.
@@ -89,7 +89,3 @@ Purpose of each tool: [`docs/tecnica/desarrollo.md`](../../../docs/tecnica/desar
 | Bruno environment | `api-tests/environments/`: `local`, `ci`, `prod`; never store secrets in them |
 | JSON Schema generated from Zod | `api-tests/contracts/`, ignored by Git |
 | Playwright journey | `frontend/e2e/{journey}.spec.ts` |
-
-## Vendored skills
-
-- `react-19`: ignore Server Components, `"use client"` and `"use server"`; the frontend is a Vite SPA.
