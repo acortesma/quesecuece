@@ -2,7 +2,7 @@
 name: quesecuece-structure
 description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/, frontend/ or api-tests/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
 metadata:
-  version: "1.6"
+  version: "1.7"
 ---
 
 # Quesecuece Structure
@@ -41,6 +41,7 @@ shopping/
 | Business operation | `application/usecase/` | `*Usecase`, with `*Cmd`, `*Query`, `*Result` |
 | Logic reused by 2+ use cases | `application/services/` | `*Service` |
 | REST controller | `infra/inbound/rest/controllers/` | `*Controller` |
+| OpenAPI documentation of a controller | `infra/inbound/rest/controllers/` | `*ControllerDoc` |
 | REST DTO | `infra/inbound/rest/dtos/` | `*Request`, `*Response` |
 | Listener of another module's event | `infra/inbound/events/` | `*Listener` |
 | Client of an external system | `infra/outbound/` | `*Client` |
