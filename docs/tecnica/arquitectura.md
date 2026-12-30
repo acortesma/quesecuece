@@ -23,6 +23,8 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend. En Java, una línea en blanco separa la firma de cada método de su cuerpo | Decidido |
 | Capas del código | `ArchitectureTest` comprueba con ArchUnit las capas dentro de cada módulo | Decidido |
 | Nulos en Java | NullAway impide compilar si un valor puede ser nulo y no se declara con `@Nullable` | Decidido |
+| Identificadores | UUID en todas las entidades, porque el teléfono crea datos sin cobertura | Con el primer módulo |
+| Migraciones | Flyway, con fecha y hora como versión para que dos ramas no elijan la misma. Se aplican aunque lleguen desordenadas | Con el primer módulo |
 | Código repetitivo en Java | `record` para los datos inmutables; Lombok para entidades, inyección de dependencias y logs. Los objetos se crean con el constructor, para que un campo olvidado no compile; `@Builder`, solo con varios campos opcionales o fáciles de cruzar | Con el primer módulo |
 | Documentación de la API | springdoc la genera desde el código, con las anotaciones en una interfaz aparte del controlador, y Swagger UI solo se activa en local. No es el contrato con el frontend, que [se define con Zod](desarrollo.md#contrato-entre-frontend-y-backend) | Con el primer endpoint |
 | Seguridad del código | CodeQL analiza el código y Dependabot propone actualizar las dependencias | Decidido |
@@ -76,5 +78,6 @@ La etapa 1 se divide en entregas pequeñas: la primera despliega una pantalla m�
 
 ## Por decidir
 
-- Dependencias entre módulos, salvo la consulta al catálogo.
+- Dependencias entre módulos, salvo la consulta al catálogo. La primera: cómo sabe `pantry` de qué casa es quien hace la petición.
+- Cómo se mantiene la sesión tras entrar con Google. Con el frontend y el backend en dominios distintos, Safari bloquea las cookies entre ellos.
 - Solución técnica para marcar sin cobertura y enviar los cambios después.

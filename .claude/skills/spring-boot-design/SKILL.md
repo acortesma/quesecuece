@@ -2,7 +2,7 @@
 name: spring-boot-design
 description: "Guides how Spring Boot production code behaves and reads: use case shape, transactional scope, error contract, security model, adapter responsibilities, OpenAPI documentation, Lombok, Java idioms and comments. Use it whenever Java is written, changed or reviewed under src/main, even if the user does not mention architecture. Trigger: writing a use case, controller, listener or scheduled job, or deciding transactions, error handling, validation or security."
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Spring Boot Design
@@ -12,8 +12,18 @@ metadata:
 ### Use case
 - One public entry point, `execute(...)`, whatever the operation.
 - `execute()` order: load the state that validation needs → one `validate(...)` → business steps in private methods named after each step.
-- `validate()` holds all the business validation as explicit Java and throws on the first failure.
 - Return application results, NEVER transport DTOs, so a REST endpoint and a message listener can share the use case.
+
+### Validation
+- Place each check by what it needs, and never repeat it in another place:
+
+| Check | Place |
+|-------|-------|
+| Shape of the input: required, length, format | Bean Validation annotations on the request, with `@Valid` in the controller |
+| Always true for a type, state changes included | Constructor and methods of the entity or value object |
+| Needs stored data or another object | `validate(...)` of the use case |
+
+- Throw on the first failure in the type and in `validate()`.
 
 ### Transactions
 - `@Transactional` lives on use cases, never on controllers.
@@ -27,7 +37,7 @@ metadata:
 
 ### Error contract
 - `ProblemDetail` (RFC 9457) is the single HTTP error contract; enable `spring.mvc.problemdetails.enabled=true`.
-- Throw a business exception named after the failure, NEVER a plain `RuntimeException`; map it to its status in one `@RestControllerAdvice`.
+- Throw a business exception named after the failure, NEVER a plain `RuntimeException`; map it to its status in the `@RestControllerAdvice` of the module that owns it. An advice for the whole application would depend on the internals of every module.
 
 ### OpenAPI
 - Generate the specification from the code with springdoc; never write it by hand.

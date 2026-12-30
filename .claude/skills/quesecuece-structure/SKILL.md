@@ -2,7 +2,7 @@
 name: quesecuece-structure
 description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/, frontend/ or api-tests/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
 metadata:
-  version: "1.7"
+  version: "1.8"
 ---
 
 # Quesecuece Structure
@@ -23,7 +23,7 @@ Base package: `io.acm.quesecuece`.
 shopping/
   ShoppingAPI.java              facade for other modules
   ProductPurchasedEvent.java    published event
-  domain/{models,entities,repositories}/
+  domain/{models,entities,repositories,exceptions}/
   application/{usecase,services}/
   infra/inbound/rest/{controllers,dtos,mappers}/
   infra/inbound/events/
@@ -38,15 +38,22 @@ shopping/
 | Domain model, value object | `domain/models/` | domain name |
 | JPA entity or MongoDB document | `domain/entities/` | `*Entity`, `*Document` |
 | Repository | `domain/repositories/` | `*Repository` |
+| Business exception | `domain/exceptions/` | `*Exception` |
 | Business operation | `application/usecase/` | `*Usecase`, with `*Cmd`, `*Query`, `*Result` |
 | Logic reused by 2+ use cases | `application/services/` | `*Service` |
 | REST controller | `infra/inbound/rest/controllers/` | `*Controller` |
 | OpenAPI documentation of a controller | `infra/inbound/rest/controllers/` | `*ControllerDoc` |
+| Error handler of the module | `infra/inbound/rest/` | `{Module}ExceptionHandler` |
+| Mapper between REST DTOs and application types | `infra/inbound/rest/mappers/` | `*Mapper` |
 | REST DTO | `infra/inbound/rest/dtos/` | `*Request`, `*Response` |
 | Listener of another module's event | `infra/inbound/events/` | `*Listener` |
 | Client of an external system | `infra/outbound/` | `*Client` |
 
 - Each module owns its entities and repositories; other modules never reference them.
+- Start every API path with `/api/{module}/`.
+- Identify every entity with a `UUID`, never with a database sequence: the phone creates data offline.
+- Prefix every table with its module, in singular: `pantry_item`.
+- Place migrations in `backend/src/main/resources/db/migration/` as `V{yyyyMMddHHmm}__{module}_{change}.sql`; each one changes the tables of one module.
 - Only the module root is public. Never declare a module `Type.OPEN` to silence a violation.
 - Any module may query `CatalogAPI`; ask the user before introducing any other dependency between modules.
 - Every direct subpackage of the base package is a Modulith module, including `shared/`; add one only for code used by 2+ modules.
