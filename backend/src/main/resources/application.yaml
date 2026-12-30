@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: quesecuece
+  flyway:
+    # Versions are timestamps, so a branch can merge a migration older than the last one applied.
+    out-of-order: true
   jpa:
     hibernate:
       ddl-auto: validate

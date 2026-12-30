@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.data.repository.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /** Structure inside each module; {@link ModularityTest} covers the boundaries between modules. */
 @DisplayName("Architecture Tests")
@@ -86,6 +87,26 @@ class ArchitectureTest {
                 .areAssignableTo(Repository.class)
                 .should()
                 .resideInAPackage(MODULE + ".domain.repositories.."));
+    }
+
+    @Test
+    void tryCheckExceptions_whenModulesAreAnalyzed_thenTheyResideInTheirPackage() {
+
+        check(classes()
+                .that()
+                .areAssignableTo(Exception.class)
+                .should()
+                .resideInAPackage(MODULE + ".domain.exceptions.."));
+    }
+
+    @Test
+    void tryCheckErrorHandlers_whenModulesAreAnalyzed_thenTheyResideInTheirPackage() {
+
+        check(classes()
+                .that()
+                .areAnnotatedWith(RestControllerAdvice.class)
+                .should()
+                .resideInAPackage(MODULE + ".infra.inbound.rest"));
     }
 
     @Test
