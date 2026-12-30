@@ -51,7 +51,6 @@ shopping/
 
 - Each module owns its entities and repositories; other modules never reference them.
 - Start every API path with `/api/{module}/`.
-- Identify every entity with a `UUID`, never with a database sequence: the phone creates data offline.
 - Prefix every table with its module, in singular: `pantry_item`.
 - Place migrations in `backend/src/main/resources/db/migration/` as `V{yyyyMMddHHmm}__{module}_{change}.sql`; each one changes the tables of one module.
 - Only the module root is public. Never declare a module `Type.OPEN` to silence a violation.
