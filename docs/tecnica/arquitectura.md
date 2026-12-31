@@ -21,7 +21,7 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Acceso | Cuenta de Google, limitada a los correos autorizados | Decidido |
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
 | Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend. En Java, una línea en blanco separa la firma de cada método de su cuerpo | Decidido |
-| Capas del código | `ArchitectureTest` comprueba con ArchUnit las capas dentro de cada módulo | Decidido |
+| Estructura del código | `ArchitectureTest` comprueba con ArchUnit las capas de cada módulo, los nombres por carpeta y la forma de casos de uso, endpoints y entidades | Decidido |
 | Nulos en Java | NullAway impide compilar si un valor puede ser nulo y no se declara con `@Nullable`. Se revisa tras el primer módulo, por si obliga a más parches que errores evita | Decidido |
 | Errores | Cada módulo tiene un catálogo de códigos. Una única excepción y un único gestor, en `shared`, los convierten en `ProblemDetail` con su código, para que el frontend los distinga | Con el primer módulo |
 | Migraciones | Flyway, con fecha y hora como versión para que dos ramas no elijan la misma. Se aplican aunque lleguen desordenadas | Con el primer módulo |
