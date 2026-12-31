@@ -24,6 +24,7 @@ metadata:
 | Controller | `@WebMvcTest`, with `@MockitoBean` for its use cases and `@Import` of its API mapper |
 | HTTP client | `@RestClientTest` with the real client configuration |
 | Repository query | `@DataJpaTest` on Testcontainers → `*TestIT` |
+| Use case that recovers from a duplicate insert | `@SpringBootTest` on Testcontainers, with several simultaneous calls that must return the same record → `*TestIT` |
 
 - Spring Boot 4 ships each slice in its own starter and package: `spring-boot-starter-{webmvc,data-jpa,restclient}-test`, `org.springframework.boot.{webmvc,data.jpa,restclient}.test.autoconfigure`.
 

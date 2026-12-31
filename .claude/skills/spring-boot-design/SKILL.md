@@ -14,6 +14,7 @@ metadata:
 - `execute()` order: load the data, with `orElseThrow` when it must exist → one `validate(...)` with the remaining rules → business steps in private methods named after each step.
 - Return the business model, NEVER transport DTOs or entities. One model per business concept, shared by the use cases and always complete: a field left empty because a use case did not load it looks like missing data. Add another model only for a different concept.
 - Repositories only read and save; the use case decides what to do with the outcome.
+- When two people can create the same record at the same time, back it with a unique constraint; if the existing record is a valid outcome, the use case catches `DataIntegrityViolationException` and returns it, or rethrows when it finds none.
 - Map entity to model in an application mapper and model to response in an API mapper; the response picks the fields that the endpoint needs.
 
 ### Validation
@@ -30,12 +31,12 @@ metadata:
 ### Transactions
 - `@Transactional` lives on use cases, never on controllers.
 - NEVER rely on same-class `@Transactional` calls: Spring proxies do not intercept them.
-- `@Transactional(readOnly = true)` for reads, `@Transactional` for writes, none without database access.
+- `@Transactional(readOnly = true)` for reads, `@Transactional` for writes, none without database access or when the use case recovers from a duplicate insert, its only write: a transaction cannot read after a failed insert.
 
 ### Inbound adapters
 - Controllers, message listeners and scheduled jobs translate the input, delegate to exactly ONE use case and translate its result. NEVER business logic, and NEVER a direct call to an application service or a repository.
 - No `try/catch` in a controller: let the exception reach the error handler.
-- Return the object, or `void` without payload, and set any status other than 200 with `@ResponseStatus`. Use `ResponseEntity` only when the endpoint sets headers or its status varies.
+- Return the object, or `void` without payload, and declare the status with `@ResponseStatus`, 200 included: springdoc drops the success response of an endpoint that documents an error without it. Use `ResponseEntity` only when the endpoint sets headers or its status varies.
 - Take every path from the endpoint constants of the module, NEVER an inline string: one constant per operation with the full path, in a class because annotations need compile-time constants.
 
 ### Error contract
@@ -68,7 +69,7 @@ metadata:
 | JPA entity | Class with `@Getter`; `@Setter` only on fields that accept any value at any time, and a method named after the action when the change has a rule (`consumeOne()`). NEVER `@Data`, whose `equals` and `toString` traverse the relationships |
 | Use case, service, controller, client | `@RequiredArgsConstructor` with `final` fields, never field injection; `@Slf4j` when it logs |
 
-- Declare a generated id as a plain field, without `@Nullable`, and assign it in the constructor.
+- Declare a generated id as a plain field, without `@Nullable`, and receive it as one more constructor parameter; a constructor that leaves it out does not pass NullAway.
 - Create objects with the constructor: a missing field does not compile.
 - Add `@Builder(setterPrefix = "with")` only when the type has several optional fields, or several fields of the same type in a row that could be swapped. A builder compiles with a field missing, so mark each required field with `lombok.NonNull` and declare required numbers and booleans as wrappers (`Integer`, not `int`): the omission then fails in `build()`.
 
