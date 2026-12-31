@@ -54,6 +54,7 @@ shopping/
 - Each module owns its entities and repositories; other modules never reference them.
 - Start every API path with `/api/{module}/`.
 - Prefix every table with its module, in singular: `pantry_item`.
+- Add a foreign key to a table of another module only when the module may already depend on it; the entity stores the id, NEVER a JPA relationship.
 - Place migrations in `backend/src/main/resources/db/migration/` as `V{yyyyMMddHHmm}__{module}_{change}.sql`; each one changes the tables of one module.
 - Only the module root is public, except in `shared/`, which opens a folder to the other modules with `@NamedInterface` in its `package-info.java`. Never declare a module `Type.OPEN` to silence a violation.
 - Any module may use `shared/` and query `CatalogAPI`; ask the user before introducing any other dependency between modules.
