@@ -78,7 +78,8 @@ class CancelOrderUsecaseTest {
         when(orderRepository.findByReference(order.reference())).thenReturn(Optional.of(order));
 
         assertThatThrownBy(() -> cancelOrderUsecase.execute(order.reference()))
-                .isInstanceOf(OrderNotCancellableException.class);
+                .extracting("code")
+                .isEqualTo(OrderErrorCode.ORDER_NOT_CANCELLABLE);
 
         verify(orderRepository, never()).save(any());
     }
