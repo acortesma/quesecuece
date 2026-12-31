@@ -2,7 +2,7 @@
 name: spring-boot-testing
 description: "Defines how Java and Spring Boot tests are named, layered, prepared and asserted: unit, slice and Testcontainers tests, mocks, test data mothers with builders, and Maven runners. Use it whenever a *Test.java or *TestIT.java is written, changed, reviewed or debugged, even if the user only asks for the production code. Trigger: writing, editing, reviewing or debugging a Java test, or preparing test data."
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Spring Boot Testing
@@ -21,9 +21,10 @@ metadata:
 |---|---|
 | Entity, value object, state machine | Plain JUnit: no Spring, no mocks |
 | Use case, service | `@ExtendWith(MockitoExtension.class)`, `@Mock` collaborators, class under test with `@InjectMocks` |
-| Controller | `@WebMvcTest`, with `@MockitoBean` for its use cases |
+| Controller | `@WebMvcTest`, with `@MockitoBean` for its use cases and `@Import` of its API mapper |
 | HTTP client | `@RestClientTest` with the real client configuration |
 | Repository query | `@DataJpaTest` on Testcontainers → `*TestIT` |
+| Use case that recovers from a duplicate insert | `@SpringBootTest` on Testcontainers, with several simultaneous calls that must return the same record → `*TestIT` |
 
 - Spring Boot 4 ships each slice in its own starter and package: `spring-boot-starter-{webmvc,data-jpa,restclient}-test`, `org.springframework.boot.{webmvc,data.jpa,restclient}.test.autoconfigure`.
 
@@ -41,7 +42,8 @@ metadata:
 - Place the mother under `src/test/java`, in the package of the type. Example: [`references/test-data.md`](references/test-data.md).
 
 ### Assertions
-- AssertJ, exceptions included (`assertThatThrownBy`).
+- AssertJ, exceptions included: `assertThatThrownBy(...)` with `.extracting("code").isEqualTo(...)` for a business error.
+- Write the URL as a literal in controller tests, NEVER the endpoint constant: an accidental change of path must fail.
 - Assert business content: exact lists (`containsExactly`), captured payloads, persisted state, call order. NEVER stop at `isNotNull()`, `hasSize()` or `verify(mock).method(any())`.
 - Failure paths assert that nothing was persisted or emitted (`never()`, `verifyNoInteractions`).
 - Never justify an assertion with a comment: the method name carries the case and the expected result.

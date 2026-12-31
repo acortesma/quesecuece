@@ -1,6 +1,6 @@
 # Infraestructura
 
-Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en el MVP:** solo capas gratuitas. Última revisión: 2026-12-24.
+Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en el MVP:** solo capas gratuitas. Última revisión: 2026-12-31.
 
 ## Decisiones
 
@@ -10,12 +10,12 @@ Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en 
 | Empaquetado del backend | Imagen de contenedor *distroless* con caché AOT de Java | Decidido |
 | Base de datos principal | Neon (PostgreSQL) | Decidido |
 | Base de datos de `recipes` | MongoDB Atlas, a partir de la etapa 3 | Decidido |
-| Alojamiento del frontend | Cloudflare Pages | Propuesto |
+| Alojamiento del frontend | Cloudflare Workers, con archivos estáticos | Decidido |
 | Despliegue continuo | Al fusionar en `main`, desde la etapa 1 | Decidido |
 
 ## Límites gratuitos
 
-Consultados en las páginas oficiales el 2026-12-22. Conviene revisarlos antes de desplegar.
+Consultados en las páginas oficiales el 2026-12-22; el de Cloudflare, el 2026-12-31. Conviene revisarlos antes de desplegar.
 
 | Servicio | Límite | Fuente |
 |---|---|---|
@@ -23,7 +23,7 @@ Consultados en las páginas oficiales el 2026-12-22. Conviene revisarlos antes d
 | Artifact Registry | 0,5 GiB de imágenes | <https://cloud.google.com/artifact-registry/pricing> |
 | Neon | 1 GB y 100 CU-h al mes por proyecto | <https://neon.com/pricing> |
 | MongoDB Atlas | 512 MB y 100 operaciones/s; pausa tras 30 días sin conexiones | <https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/> |
-| Cloudflare Pages | 500 builds al mes | <https://developers.cloudflare.com/pages/platform/limits/> |
+| Cloudflare Workers | Archivos estáticos sin límite de peticiones. Con código propio, 100.000 peticiones al día y 10 ms de CPU por petición; al superar las diarias, devuelve un error | [Archivos estáticos](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) y [límites](https://developers.cloudflare.com/workers/platform/limits/) |
 
 ## Riesgos
 
@@ -76,6 +76,7 @@ Límites consultados el 2026-12-24 en los precios de [Google Cloud](https://clou
 - **Imagen base Temurin:** sobre Ubuntu ocupa 181 MiB comprimida con nuestra aplicación y sobre UBI, 198, frente a los 139 de *distroless*. Alpine ocupa 144, pero usa otra librería base de C sin aportar nada a cambio.
 - **Crear la imagen con `spring-boot:build-image`:** evita el `Dockerfile`, pero oculta qué lleva la imagen y da menos control sobre su tamaño.
 - **Generar la caché AOT con base de datos:** ahorra menos de un segundo más y complica la construcción.
+- **Cloudflare Pages:** sigue funcionando, pero [Cloudflare recomienda Workers](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/) para proyectos nuevos. Además, un Worker podría reenviar `/api/*` a Cloud Run para que el navegador vea un único dominio.
 - **Koyeb:** sus planes empiezan en 29 $ al mes.
 - **AWS Amplify:** el código de servidor corre en Node.js. Aprender AWS no es un objetivo.
 - **Supabase:** 500 MB y pausa tras una semana de inactividad.

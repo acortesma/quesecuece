@@ -1,6 +1,6 @@
 # Arquitectura
 
-Con qué se construye la app y cómo se organiza el código. Dónde se despliega y qué límites tiene: [infraestructura](infraestructura.md). Última revisión: 2026-12-30.
+Con qué se construye la app y cómo se organiza el código. Dónde se despliega y qué límites tiene: [infraestructura](infraestructura.md). Última revisión: 2026-12-31.
 
 ## Objetivos técnicos
 
@@ -22,7 +22,8 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
 | Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend. En Java, una línea en blanco separa la firma de cada método de su cuerpo | Decidido |
 | Capas del código | `ArchitectureTest` comprueba con ArchUnit las capas dentro de cada módulo | Decidido |
-| Nulos en Java | NullAway impide compilar si un valor puede ser nulo y no se declara con `@Nullable` | Decidido |
+| Nulos en Java | NullAway impide compilar si un valor puede ser nulo y no se declara con `@Nullable`. Se revisa tras el primer módulo, por si obliga a más parches que errores evita | Decidido |
+| Errores | Cada módulo tiene un catálogo de códigos. Una única excepción y un único gestor, en `shared`, los convierten en `ProblemDetail` con su código, para que el frontend los distinga | Con el primer módulo |
 | Migraciones | Flyway, con fecha y hora como versión para que dos ramas no elijan la misma. Se aplican aunque lleguen desordenadas | Con el primer módulo |
 | Código repetitivo en Java | `record` para los datos inmutables; Lombok para entidades, inyección de dependencias y logs. Los objetos se crean con el constructor, para que un campo olvidado no compile; `@Builder`, solo con varios campos opcionales o fáciles de cruzar | Con el primer módulo |
 | Documentación de la API | springdoc la genera desde el código, con las anotaciones en una interfaz aparte del controlador, y Swagger UI solo se activa en local. No es el contrato con el frontend, que [se define con Zod](desarrollo.md#contrato-entre-frontend-y-backend) | Con el primer endpoint |
@@ -42,16 +43,17 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 
 - A quién pertenece cada dato: el catálogo básico es global; los productos propios, de la familia; la despensa, con sus preparados, las tiendas y la lista, de cada casa. Hasta la etapa 5 cada familia tiene una sola casa.
 - `pantry`, `shopping` y `recipes` guardan el identificador del producto, nunca su nombre.
-- Solo la raíz de cada paquete es pública; los subpaquetes son internos.
+- Solo la raíz de cada paquete es pública; los subpaquetes son internos. La excepción es `shared`, que reúne lo que usan varios módulos y abre las carpetas necesarias.
 - La comunicación entre módulos prioriza los eventos de dominio, salvo para consultar el [catálogo](#catálogo).
+- El teléfono envía el estado final de un producto, nunca «pasa al siguiente», y añadir uno que ya está devuelve el existente. Así una petición repetida o tardía no cambia el resultado.
 - `ModularityTest` valida las fronteras entre módulos con `ApplicationModules.verify()`.
 - `planner` guarda el `recipeId` y consulta la API pública de `recipes`: no hay joins ni transacción común entre las dos bases de datos.
 - Propuesta: mantener el registro de eventos en PostgreSQL y evitar que `recipes` publique eventos críticos.
 
 ### Catálogo
 
-- **Consulta:** los demás módulos llaman a `CatalogAPI` y piden varios productos de una vez. Es una lectura en el mismo proceso, y copiar los nombres con eventos obligaría a sincronizarlos. `catalog` no depende de `pantry`, `shopping` ni `recipes`.
-- **Productos básicos:** se cargan con una migración de Flyway, con identificadores fijos, y se cambian por PR.
+- **Consulta:** los demás módulos llaman a `CatalogAPI`, que tiene un método para un producto y otro para varios de una vez, y así no hay una consulta por cada elemento de una lista. Es una lectura en el mismo proceso, y copiar los nombres con eventos obligaría a sincronizarlos. `catalog` no depende de `pantry`, `shopping` ni `recipes`.
+- **Productos básicos:** se cargan con una migración de Flyway, con identificadores autogenerados, y se cambian por PR. Comparten tabla con los productos propios, así que un identificador fijo podría chocar con uno generado.
 - **Duplicados:** una restricción única impide dos nombres iguales tras normalizarlos. La pregunta por nombres parecidos la hace el frontend.
 - **Creación:** crear un producto que ya existe devuelve el existente, sin error. Puede ocurrir al sincronizar lo añadido sin cobertura.
 - **Búsqueda:** el teléfono guarda el catálogo completo y busca en local.

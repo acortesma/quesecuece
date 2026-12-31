@@ -25,6 +25,7 @@ class ArchitectureTest {
     private static final String APPLICATION = MODULE + ".application..";
     private static final String INFRA = MODULE + ".infra..";
     private static final String CONFIG = MODULE + ".config..";
+    private static final String SHARED = "io.acm.quesecuece.shared";
 
     private static final JavaClasses CLASSES = new ClassFileImporter()
             .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
@@ -53,14 +54,14 @@ class ArchitectureTest {
     }
 
     @Test
-    void tryCheckInboundAdapters_whenModulesAreAnalyzed_thenTheyUseNoRepository() {
+    void tryCheckInboundAdapters_whenModulesAreAnalyzed_thenTheyUseNoRepositoryNorEntity() {
 
         check(noClasses()
                 .that()
                 .resideInAPackage(MODULE + ".infra.inbound..")
                 .should()
                 .dependOnClassesThat()
-                .resideInAPackage(MODULE + ".domain.repositories.."));
+                .resideInAnyPackage(MODULE + ".domain.repositories..", MODULE + ".domain.entities.."));
     }
 
     @Test
@@ -90,23 +91,19 @@ class ArchitectureTest {
     }
 
     @Test
-    void tryCheckExceptions_whenModulesAreAnalyzed_thenTheyResideInTheirPackage() {
+    void tryCheckExceptions_whenModulesAreAnalyzed_thenTheyResideInShared() {
 
-        check(classes()
-                .that()
-                .areAssignableTo(Exception.class)
-                .should()
-                .resideInAPackage(MODULE + ".domain.exceptions.."));
+        check(classes().that().areAssignableTo(Exception.class).should().resideInAPackage(SHARED + ".exceptions"));
     }
 
     @Test
-    void tryCheckErrorHandlers_whenModulesAreAnalyzed_thenTheyResideInTheirPackage() {
+    void tryCheckErrorHandlers_whenModulesAreAnalyzed_thenTheyResideInShared() {
 
         check(classes()
                 .that()
                 .areAnnotatedWith(RestControllerAdvice.class)
                 .should()
-                .resideInAPackage(MODULE + ".infra.inbound.rest"));
+                .resideInAPackage(SHARED + ".infra.inbound.rest"));
     }
 
     @Test

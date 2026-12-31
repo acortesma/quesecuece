@@ -2,7 +2,7 @@
 
 Sustituir la nota y WhatsApp por una lista de la compra compartida, organizada por tiendas y conectada con la despensa.
 
-Detalla la primera etapa de la [visión](../vision.md). Última revisión: 2026-12-24.
+Detalla la primera etapa de la [visión](../vision.md). Última revisión: 2026-12-31.
 
 Cada regla pasa a [`docs/negocio/`](../README.md#dónde-va-cada-cosa) en la PR que la implementa.
 
@@ -92,6 +92,7 @@ Lentejas           [ Añadir ]      ···
 
 - Los productos tienen tres estados: *hay*, *queda poco* y *no hay*. Al tocar un producto pasa al siguiente.
 - Los productos se ordenan alfabéticamente.
+- Un producto añadido desde la despensa entra como *hay*. Si ya estaba, no se duplica, no cambia de estado ni da error: la app muestra el que hay.
 - Cada producto tiene un botón para añadirlo a la lista. Cambiar el estado nunca lo añade por sí solo: que algo se acabe no significa que se quiera volver a comprar.
 - Un filtro deja solo lo que falta o queda poco. Lo que cambie de estado sigue a la vista mientras el filtro esté puesto.
 - La ficha de un producto permite cambiar su tienda habitual o quitarlo de la despensa. Al quitarlo sale también de la lista. Se puede deshacer.
@@ -103,7 +104,7 @@ Lentejas           [ Añadir ]      ···
 - Lo que se escribe y no está en el catálogo se crea como **producto propio** de la familia, por ejemplo «Kéfir de cabra». Ninguna otra familia lo ve.
 - La despensa y la lista de cada casa apuntan al mismo producto; no guardan cada una su texto. Las recetas harán lo mismo.
 - Al buscar sale primero lo de la despensa y después lo del catálogo. La búsqueda funciona sin cobertura.
-- Al comparar nombres se ignoran mayúsculas, tildes y espacios de más: «platanos» es «Plátanos».
+- Al comparar nombres se ignoran mayúsculas, tildes y espacios de más: «platanos» es «Plátanos». La ñ es otra letra, no una n con tilde: ante «pina», la app pregunta «¿Es Piña?».
 - Si un nombre nuevo se parece mucho a otro, por singular, plural o una errata, la app pregunta «¿Es Tomates?» antes de crearlo. Nunca los une en silencio.
 
 ### Uso en la tienda
