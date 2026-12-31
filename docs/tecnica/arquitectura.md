@@ -45,6 +45,7 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 - `pantry`, `shopping` y `recipes` guardan el identificador del producto, nunca su nombre.
 - Solo la raíz de cada paquete es pública; los subpaquetes son internos. La excepción es `shared`, que reúne lo que usan varios módulos y abre las carpetas necesarias.
 - La comunicación entre módulos prioriza los eventos de dominio, salvo para consultar el [catálogo](#catálogo).
+- El teléfono envía el estado final de un producto, nunca «pasa al siguiente», y añadir uno que ya está devuelve el existente. Así una petición repetida o tardía no cambia el resultado.
 - `ModularityTest` valida las fronteras entre módulos con `ApplicationModules.verify()`.
 - `planner` guarda el `recipeId` y consulta la API pública de `recipes`: no hay joins ni transacción común entre las dos bases de datos.
 - Propuesta: mantener el registro de eventos en PostgreSQL y evitar que `recipes` publique eventos críticos.
