@@ -13,6 +13,7 @@ metadata:
 - One public entry point, `execute(...)`, whatever the operation.
 - `execute()` order: load the data, with `orElseThrow` when it must exist → one `validate(...)` with the remaining rules → business steps in private methods named after each step.
 - Return the business model, NEVER transport DTOs or entities. One model per business concept, shared by the use cases and always complete: a field left empty because a use case did not load it looks like missing data. Add another model only for a different concept.
+- Repositories only read and save; the use case decides what to do with the outcome.
 - Map entity to model in an application mapper and model to response in an API mapper; the response picks the fields that the endpoint needs.
 
 ### Validation
