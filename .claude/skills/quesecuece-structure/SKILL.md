@@ -35,7 +35,7 @@ shopping/
 |----------|--------|--------|
 | Module facade, types in its signatures | module root | `{Module}API` |
 | Published event | module root | `*Event`, past tense |
-| Business model returned by the use cases, value object | `domain/models/`; module root when the facade returns it, never a copy in each | domain name |
+| Business model returned by the use cases, value object | `domain/models/`; module root when the facade returns it, never a copy in each | domain name; `*View` for a model exclusive to one read |
 | JPA entity or MongoDB document | `domain/entities/` | `*Entity`, `*Document` |
 | Repository | `domain/repositories/` | `*Repository` |
 | Error catalogue of the module | `domain/exceptions/` | `{Module}ErrorCode` |

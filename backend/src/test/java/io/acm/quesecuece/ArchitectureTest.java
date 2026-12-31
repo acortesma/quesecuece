@@ -54,14 +54,14 @@ class ArchitectureTest {
     }
 
     @Test
-    void tryCheckInboundAdapters_whenModulesAreAnalyzed_thenTheyUseNoRepository() {
+    void tryCheckInboundAdapters_whenModulesAreAnalyzed_thenTheyUseNoRepositoryNorEntity() {
 
         check(noClasses()
                 .that()
                 .resideInAPackage(MODULE + ".infra.inbound..")
                 .should()
                 .dependOnClassesThat()
-                .resideInAPackage(MODULE + ".domain.repositories.."));
+                .resideInAnyPackage(MODULE + ".domain.repositories..", MODULE + ".domain.entities.."));
     }
 
     @Test

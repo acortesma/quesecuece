@@ -12,7 +12,8 @@ metadata:
 ### Use case
 - One public entry point, `execute(...)`, whatever the operation.
 - `execute()` order: load the data, with `orElseThrow` when it must exist → one `validate(...)` with the remaining rules → business steps in private methods named after each step.
-- Return the business model, NEVER transport DTOs or entities. One model per business concept, shared by the use cases and always complete: a field left empty because a use case did not load it looks like missing data. Add another model only for a different concept.
+- A write returns the aggregate it changed, as it ended up, with other aggregates only by id; a delete returns nothing.
+- A read returns the model shared by the use cases. Create a `*View` only when adding its data to the shared model would distort it for the other use cases.
 - Repositories only read and save; the use case decides what to do with the outcome.
 - When two people can create the same record at the same time, back it with a unique constraint; if the existing record is a valid outcome, the use case catches `DataIntegrityViolationException` and returns it, or rethrows when it finds none.
 - Map entity to model in an application mapper and model to response in an API mapper; the response picks the fields that the endpoint needs.
