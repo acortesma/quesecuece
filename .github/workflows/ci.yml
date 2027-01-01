@@ -101,7 +101,7 @@ jobs:
           persist-credentials: false
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --offline --include-fragments --no-progress CLAUDE.md 'docs/**/*.md' .claude/skills/quesecuece-docs/SKILL.md .claude/skills/quesecuece-structure/SKILL.md
+          args: --offline --include-fragments --no-progress CLAUDE.md 'docs/**/*.md' .claude/skills/quesecuece-docs/SKILL.md .claude/skills/quesecuece-structure/SKILL.md .claude/skills/quesecuece-api-tests/SKILL.md
 
   deploy-frontend:
     needs: [backend, frontend, docs]
