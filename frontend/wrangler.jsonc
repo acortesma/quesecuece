@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "quesecuece",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    // Inner routes such as /despensa exist only in the app, so they return index.html.
+    "not_found_handling": "single-page-application",
+  },
+}

@@ -1,6 +1,6 @@
 # Infraestructura
 
-Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en el MVP:** solo capas gratuitas. Última revisión: 2026-12-31.
+Dónde se despliega la app, qué límites tiene y qué vigilar. **Coste cero en el MVP:** solo capas gratuitas. Última revisión: 2027-01-02.
 
 ## Decisiones
 
@@ -53,6 +53,15 @@ Medido en local el 2026-12-24 con la base Temurin sobre Ubuntu; con *distroless*
 - **Comprobación en la CI:** construye la imagen, la arranca con PostgreSQL y falla si no puede usar la caché. En producción arrancaría igual, pero más lenta y sin avisar.
 - **Tamaño:** la caché añade unos 20 MiB, hasta unos 140 MiB comprimidos. Las versiones comparten las capas que no cambian.
 - **Pendiente:** probar con Bruno esa misma imagen, con el primer endpoint; publicarla y desplegarla, cuando existan las cuentas.
+
+## Despliegue del frontend
+
+Lo hace el trabajo `deploy-frontend` de [`ci.yml`](../../.github/workflows/ci.yml) al fusionar en `main`, solo si los demás trabajos terminan en verde. Publica `dist/` en el Worker `quesecuece` con Wrangler.
+
+- **Configuración:** está en [`wrangler.jsonc`](../../frontend/wrangler.jsonc), no en el panel de Cloudflare. Cada PR que cambia el frontend la comprueba sin publicar.
+- **Rutas internas:** una dirección que no es un archivo devuelve `index.html`, para que la app la resuelva.
+- **Credenciales:** `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` son secretos del entorno `production` de GitHub, al que solo accede `main`. El token solo puede editar Workers.
+- **Versión nueva en el móvil:** se descarga al abrir la app y se usa a partir de la siguiente apertura.
 
 ## Monitorización
 

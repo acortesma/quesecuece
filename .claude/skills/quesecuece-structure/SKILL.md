@@ -2,7 +2,7 @@
 name: quesecuece-structure
 description: "Defines the domain-first structure of quesecuece: Spring Modulith modules in the backend and Scope Rule features in the React frontend. Use it whenever code is created, moved or named in backend/, frontend/ or api-tests/, even if the user does not mention structure. Trigger: new module, feature, class, component, hook, folder, or a doubt about where code belongs."
 metadata:
-  version: "1.9"
+  version: "1.10"
 ---
 
 # Quesecuece Structure
@@ -97,7 +97,7 @@ Purpose of each tool: [`docs/tecnica/desarrollo.md`](../../../docs/tecnica/desar
 
 | Test | Placement |
 |------|-----------|
-| Bruno request | `api-tests/{module}/`, tagged with the name of the endpoint constant it calls (`ADD_PANTRY_ITEM`) |
+| Bruno request | `api-tests/{module}/{flow}/`, or `api-tests/{module}/` for a read outside any flow; tagged with the name of the endpoint constant it calls (`ADD_PANTRY_ITEM`) |
 | Bruno environment | `api-tests/environments/`: `local`, `ci`, `prod`; never store secrets in them |
-| JSON Schema generated from Zod | `api-tests/contracts/`, ignored by Git |
+| JSON Schema generated from Zod | `api-tests/contracts/{name}.js`, ignored by Git |
 | Playwright journey | `frontend/e2e/{journey}.spec.ts` |
