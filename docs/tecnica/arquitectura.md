@@ -81,4 +81,5 @@ La etapa 1 se divide en entregas pequeñas: la primera despliega una pantalla m�
 
 - Dependencias entre módulos, salvo la consulta al catálogo. La primera: cómo sabe `pantry` de qué casa es quien hace la petición.
 - Cómo se mantiene la sesión tras entrar con Google. Con el frontend y el backend en dominios distintos, Safari bloquea las cookies entre ellos.
+- Cómo se autentican los tests de Bruno en local, CI y producción, sin pasar por la pantalla de Google ni abrir un acceso alternativo en producción.
 - Solución técnica para marcar sin cobertura y enviar los cambios después.
