@@ -23,6 +23,7 @@ De más a menos tests:
 | Playwright | Pocos recorridos completos, como añadir, marcar y terminar la compra | Con la primera pantalla que use la API |
 | iPhone | Instalación, uso sin cobertura y volver de otra app | Con el primer despliegue |
 
+- Bruno prueba flujos, como añadir un producto y verlo en la lista, y no endpoints sueltos. Cada flujo crea sus propios datos.
 - Un caso límite se prueba en JUnit, no en Bruno: es más rápido y señala mejor el fallo.
 - Playwright imita Safari, pero solo permite probar el uso sin conexión en Chromium.
 
@@ -42,7 +43,7 @@ Lo define el frontend, que es quien consume las respuestas:
 
 El contrato cubre las respuestas. Lo que el frontend envía se comprueba con Playwright.
 
-Los JSON Schema se generan en formato *draft-07*, el que admite Bruno CLI 4.4.0, y permitiendo campos adicionales.
+Los JSON Schema se generan en formato *draft-07*, el que admite Bruno CLI 4.4.0, y permitiendo campos adicionales. Cada uno es un módulo `.js` que exporta el esquema, porque los scripts de Bruno no pueden cargar un archivo `.json`.
 
 ## Cuándo se ejecuta Bruno
 
@@ -62,7 +63,7 @@ En local es un aviso temprano, no un paso obligatorio: lo garantiza la CI.
 |---|---|---|
 | JUnit | `backend/src/test/java/` | El mismo paquete que la clase probada |
 | Vitest | `frontend/src/` | Junto al archivo probado |
-| Bruno | `api-tests/` | Una carpeta por módulo, más `environments/` y `contracts/`, con los JSON Schema generados |
+| Bruno | `api-tests/` | Una carpeta por módulo y, dentro, una por flujo; además, `environments/` y `contracts/`, con los JSON Schema generados |
 | Playwright | `frontend/e2e/` | Un archivo por recorrido, aunque cruce varios módulos |
 
 Bruno va en la raíz porque comprueba el acuerdo entre las dos partes. Playwright va dentro de `frontend/` porque comparte sus dependencias y su configuración de TypeScript.

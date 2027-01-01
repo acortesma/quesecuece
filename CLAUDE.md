@@ -34,6 +34,7 @@ Frontend, from `frontend/`.
 ## Rules
 
 - Load `quesecuece-structure` before creating, moving or naming code.
+- Load `quesecuece-api-tests` before creating, changing or running Bruno tests, and when adding or changing an endpoint.
 - Load `quesecuece-docs` before changing behavior or `docs/`; update the documentation in the same PR.
 - Write everything inside `backend/` and `frontend/` in English: identifiers, comments, tests, API paths and logs. Only text shown to app users is in Spanish.
 - Write commits and the titles of issues and pull requests in English; write their bodies and `docs/` in Spanish.
