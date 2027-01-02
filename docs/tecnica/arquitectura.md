@@ -1,6 +1,6 @@
 # Arquitectura
 
-Con qué se construye la app y cómo se organiza el código. Dónde se despliega y qué límites tiene: [infraestructura](infraestructura.md). Última revisión: 2026-12-31.
+Con qué se construye la app y cómo se organiza el código. Dónde se despliega y qué límites tiene: [infraestructura](infraestructura.md). Última revisión: 2027-01-02.
 
 ## Objetivos técnicos
 
@@ -18,7 +18,7 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Repositorio | GitHub, público y único para backend y frontend | Decidido |
 | Estructura del código | Primero el dominio: módulos en el backend y Scope Rule en el frontend | Decidido |
 | Idioma | Código, commits y títulos de issues y PR en inglés; `docs/`, cuerpo de issues y PR y textos de la app en español | Decidido |
-| Acceso | Cuenta de Google, limitada a los correos autorizados | Decidido |
+| Acceso | Cuenta de Google, limitada a los correos autorizados, con [sesión en el servidor](#acceso-y-sesión) | Decidido |
 | Integración continua | GitHub Actions desde el primer esqueleto | Decidido |
 | Formato del código | Automático y comprobado en la CI: Palantir Java Format con Spotless en el backend y Oxfmt en el frontend. En Java, una línea en blanco separa la firma de cada método de su cuerpo | Decidido |
 | Estructura del código | `ArchitectureTest` comprueba con ArchUnit las capas de cada módulo, los nombres por carpeta y la forma de casos de uso, endpoints y entidades | Decidido |
@@ -58,6 +58,22 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 - **Creación:** crear un producto que ya existe devuelve el existente, sin error. Puede ocurrir al sincronizar lo añadido sin cobertura.
 - **Búsqueda:** el teléfono guarda el catálogo completo y busca en local.
 
+## Acceso y sesión
+
+```text
+iPhone ──► Cloudflare (un único dominio)
+              ├── pantallas
+              └── /api ──► backend ──► PostgreSQL (sesiones)
+                             └──► Google (solo al entrar)
+```
+
+- **Un único dominio:** el Worker sirve el frontend y reenvía `/api` al backend. Con dominios distintos, Safari bloquearía las cookies.
+- **Sesión:** el backend gestiona la entrada con Google y entrega una cookie que JavaScript no puede leer. La sesión se guarda en PostgreSQL, porque Cloud Run se apaga cuando no se usa.
+- **CSRF:** la cookie obliga a proteger las peticiones que modifican datos, con el mecanismo de Spring Security.
+- **Auditoría:** quién crea o cambia un dato se obtiene del `SecurityContext` y se guarda el identificador interno de la cuenta, nunca el correo. Un evento entre módulos se procesa en otro hilo, sin usuario actual, así que debe llevar quién lo provocó.
+- **Descartado, un token guardado en el teléfono:** queda al alcance de un script malicioso y complica renovarlo y cerrar la sesión.
+- **Por comprobar:** que la entrada con Google vuelva a la app instalada en el iPhone, el consumo en las capas gratuitas y cómo impedir que se llame a Cloud Run sin pasar por Cloudflare.
+
 ## Riesgos técnicos
 
 - **Eventos asíncronos:** Cloud Run restringe la CPU al enviar la respuesta, por lo que un `@ApplicationModuleListener` puede quedar a medias. Usar un registro de eventos persistente y reenviar los pendientes.
@@ -80,6 +96,5 @@ La etapa 1 se divide en entregas pequeñas: la primera despliega una pantalla m�
 ## Por decidir
 
 - Dependencias entre módulos, salvo la consulta al catálogo. La primera: cómo sabe `pantry` de qué casa es quien hace la petición.
-- Cómo se mantiene la sesión tras entrar con Google. Con el frontend y el backend en dominios distintos, Safari bloquea las cookies entre ellos.
 - Cómo se autentican los tests de Bruno en local, CI y producción, sin pasar por la pantalla de Google ni abrir un acceso alternativo en producción.
 - Solución técnica para marcar sin cobertura y enviar los cambios después.

@@ -86,7 +86,7 @@ Límites consultados el 2026-12-24 en los precios de [Google Cloud](https://clou
 - **Imagen base Temurin:** sobre Ubuntu ocupa 181 MiB comprimida con nuestra aplicación y sobre UBI, 198, frente a los 139 de *distroless*. Alpine ocupa 144, pero usa otra librería base de C sin aportar nada a cambio.
 - **Crear la imagen con `spring-boot:build-image`:** evita el `Dockerfile`, pero oculta qué lleva la imagen y da menos control sobre su tamaño.
 - **Generar la caché AOT con base de datos:** ahorra menos de un segundo más y complica la construcción.
-- **Cloudflare Pages:** sigue funcionando, pero [Cloudflare recomienda Workers](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/) para proyectos nuevos. Además, un Worker podría reenviar `/api/*` a Cloud Run para que el navegador vea un único dominio.
+- **Cloudflare Pages:** sigue funcionando, pero [Cloudflare recomienda Workers](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/) para proyectos nuevos. Además, un Worker puede [reenviar `/api` a Cloud Run](arquitectura.md#acceso-y-sesión) para que el navegador vea un único dominio.
 - **Koyeb:** sus planes empiezan en 29 $ al mes.
 - **AWS Amplify:** el código de servidor corre en Node.js. Aprender AWS no es un objetivo.
 - **Supabase:** 500 MB y pausa tras una semana de inactividad.
