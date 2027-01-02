@@ -161,6 +161,15 @@ Aceite de oliva    [ Añadir ]      ···
 ### Acceso
 
 - Cada miembro entra con su cuenta de Google. Solo se admiten los correos autorizados; no hay registro ni contraseñas propias.
+- **Al entrar:** mientras conecta, el botón no se puede volver a pulsar y, si pasan unos 3 segundos, un texto avisa de que está tardando. Si falla, se puede reintentar. Cancelar en Google devuelve a la pantalla de entrar, sin error.
+- **Correo no autorizado:** se muestra con qué correo se ha entrado y se ofrece «Probar con otra cuenta», que siempre deja elegir. De ese correo no se guarda nada.
+- **Duración:** la sesión dura 90 días desde el último uso.
+- **Sesión caducada:** nunca interrumpe la compra. Un aviso ofrece «Entrar»; mientras tanto se puede seguir marcando, y las marcas se envían al volver a entrar.
+  - «Terminar compra» espera a que se entre, y la despensa solo se puede consultar.
+  - Si se entra con otra cuenta, las marcas pendientes no se envían con ella: la app avisa y solo las descarta si se confirma.
+- **Cerrar sesión:** un icono de cuenta, en la lista y en la despensa, abre un panel con el correo y «Cerrar sesión».
+  - Al cerrarla se borra la copia guardada en ese móvil.
+  - Si hay marcas sin enviar, antes avisa de que se perderían.
 
 ## Fuera de esta etapa
 
