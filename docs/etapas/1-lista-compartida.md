@@ -2,7 +2,7 @@
 
 Sustituir la nota y WhatsApp por una lista de la compra compartida, organizada por tiendas y conectada con la despensa.
 
-Detalla la primera etapa de la [visión](../vision.md). Última revisión: 2026-12-31.
+Detalla la primera etapa de la [visión](../vision.md). Última revisión: 2027-01-02.
 
 Cada regla pasa a [`docs/negocio/`](../README.md#dónde-va-cada-cosa) en la PR que la implementa.
 
@@ -58,6 +58,38 @@ Lentejas           [ Añadir ]      ···
 ● Hay en casa
 ```
 
+Con la despensa vacía:
+
+```text
+[ Buscar o añadir...              ]
+
+  Empieza con tu nota
+
+  Pega aquí lo que soléis tener en
+  casa, un producto por línea.
+  Entrará como «Hay en casa» y
+  luego cambias lo que falte.
+
+  ┌─────────────────────────────┐
+  │ Arroz                       │
+  │ Leche                       │
+  └─────────────────────────────┘
+
+  [     Guardar 2 productos     ]
+```
+
+Sin conexión:
+
+```text
+[ Buscar...                       ]
+[ Solo lo que falta o queda poco  ]
+Sin conexión. Puedes consultar,
+pero no cambiar.    [ Reintentar ]
+
+Aceite de oliva    [ Añadir ]      ···
+◐ Queda poco
+```
+
 ## Reglas acordadas
 
 ### Lista
@@ -97,6 +129,15 @@ Lentejas           [ Añadir ]      ···
 - Un filtro deja solo lo que falta o queda poco. Lo que cambie de estado sigue a la vista mientras el filtro esté puesto.
 - La ficha de un producto permite cambiar su tienda habitual o quitarlo de la despensa. Al quitarlo sale también de la lista. Se puede deshacer.
 - **Carga inicial:** con la despensa vacía se pega la nota actual, un producto por línea. Todo entra como *hay* y después se cambia lo que falte.
+  - El botón indica cuántos productos se van a guardar, sin contar líneas vacías ni repetidas.
+  - Se guarda sin un repaso previo. Solo se pregunta por los nombres que se parecen a otro: al final, uno detrás de otro.
+  - También se puede empezar añadiendo productos de uno en uno.
+- **Mientras carga:** se ve al instante la última despensa guardada en el móvil, con el aviso «Actualizando...». Lo que haya cambiado se actualiza en su sitio.
+  - La primera vez en un móvil no hay copia: se ven filas grises y, si pasan unos 3 segundos, un texto avisa de que está tardando.
+  - La carga inicial solo aparece cuando el servidor confirma que la despensa está vacía.
+- **Sin conexión:** la despensa se puede ver, buscar y filtrar, pero no cambiar. Un aviso lo indica y la pantalla se actualiza sola al recuperar la conexión.
+  - Si no hay copia en el móvil, se explica que no se ha podido cargar y se ofrece «Reintentar».
+  - Si un cambio no se puede guardar, el producto vuelve a su estado anterior y la app avisa. En la carga inicial se conserva el texto pegado.
 
 ### Productos y catálogo
 
