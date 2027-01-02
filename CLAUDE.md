@@ -39,6 +39,7 @@ Frontend, from `frontend/`.
 - Write everything inside `backend/` and `frontend/` in English: identifiers, comments, tests, API paths and logs. Only text shown to app users is in Spanish.
 - Write commits and the titles of issues and pull requests in English; write their bodies and `docs/` in Spanish.
 - Ship an API change and the screen that uses it in the same PR.
+- Follow [how work is organized](docs/tecnica/desarrollo.md#cómo-se-organiza-el-trabajo) when creating, starting, pausing or closing an issue.
 - Use free tiers only; ask before adding a service that can charge.
 - This repository is public: never commit secrets, personal data or employer-internal content.
 - When a skill in `.claude/skills/` does not fit this project, edit it instead of adding an exception elsewhere; if `THIRD_PARTY_LICENSES.txt` lists it, record the change there.

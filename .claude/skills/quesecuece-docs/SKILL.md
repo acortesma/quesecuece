@@ -2,7 +2,7 @@
 name: quesecuece-docs
 description: "Defines where each piece of quesecuece documentation lives and when it changes: current product rules, agreed but unbuilt stages, and technical decisions. Use it whenever app behavior changes or a product or technical decision is made, even if the user does not mention documentation. Trigger: implementing or changing a feature, agreeing a rule, planning a stage, editing docs/, or looking for a product rule."
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Quesecuece Docs
@@ -13,7 +13,8 @@ metadata:
 - Store each rule once, in the page of the household activity where the person notices it; link it from other pages. `vision.md` and `conceptos.md` may summarize a rule, without its details.
 - Name `negocio/` pages after activities (`comprar.md`, `cocinar.md`), never after modules.
 - Describe only behavior that works on `main` or in the current PR in `negocio/`; `conceptos.md` is the only page that can precede the code.
-- Update the documentation in the same PR as the behavior or decision it describes.
+- Write each agreed rule or decision in its page as soon as the user agrees it, before continuing with the work; Engram and the conversation are never its only record.
+- Update the documentation in the same PR as the behavior it describes.
 - Replace outdated text; never keep it next to the new version.
 - Ask the user before writing a product rule they have not agreed.
 

@@ -1,15 +1,32 @@
 # Desarrollo
 
-Cómo se construye una funcionalidad, con qué se prueba y en qué entornos. Los comandos están en [`CLAUDE.md`](../../CLAUDE.md#commands). Última revisión: 2026-12-24.
+Cómo se construye una funcionalidad, con qué se prueba y en qué entornos. Los comandos están en [`CLAUDE.md`](../../CLAUDE.md#commands). Última revisión: 2027-01-02.
 
 ## Recorrido de una funcionalidad
 
 1. **Regla acordada** en el documento de su etapa.
 2. **Issue** con la tarea.
 3. **Boceto** de la pantalla, si la hay.
-4. **PR** con backend, frontend, tests y documentación juntos.
+4. **PR**, una o varias, cada una con su backend, frontend, tests y documentación juntos.
 5. **CI** en verde y fusión en `main`.
 6. **Despliegue** automático y prueba en el iPhone.
+
+## Cómo se organiza el trabajo
+
+El mínimo para saber qué toca y no perder nada, sin tableros, etiquetas ni estimaciones.
+
+| Dónde | Qué contiene |
+|---|---|
+| Issue | Un resultado que se usa en casa o una decisión que bloquea: de 4 a 6 casillas comprobables y enlaces a `docs/`, sin copiar sus reglas |
+| `docs/` | Lo acordado, [en la página que le corresponde](../README.md#dónde-va-cada-cosa) |
+| PR | Una entrega que se puede revisar de una vez |
+
+- **Decisiones:** se escriben en `docs/` al acordarlas, sin esperar a cerrar la issue. Una conversación o la memoria de un agente nunca son el único sitio. Si una decisión pendiente solo afecta a una funcionalidad, va en su issue.
+- **Al empezar una issue:** se añade a ella la lista de entregas previstas. No se detallan antes las que aún no tocan.
+- **Cierre:** las PR intermedias llevan `Refs #N` y la última, `Closes #N`. Si queda algo por comprobar, como el iPhone, la issue sigue abierta.
+- **Al parar a medias:** lo hecho queda subido a GitHub, en una PR en borrador, y la lista de entregas al día. Lo que bloquea se explica en un comentario de la issue.
+- **Prioridad:** una funcionalidad a la vez. Cada issue dice de cuál depende y la siguiente se elige al terminar.
+- **Imprevistos:** si bloquean lo que está en curso, se arreglan; si no, van a una issue nueva.
 
 ## Qué prueba cada herramienta
 
