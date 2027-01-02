@@ -60,6 +60,7 @@ Lo hace el trabajo `deploy-frontend` de [`ci.yml`](../../.github/workflows/ci.ym
 
 - **Configuración:** está en [`wrangler.jsonc`](../../frontend/wrangler.jsonc), no en el panel de Cloudflare. Cada PR que cambia el frontend la comprueba sin publicar.
 - **Rutas internas:** una dirección que no es un archivo devuelve `index.html`, para que la app la resuelva.
+- **Cabeceras de seguridad:** están en [`_headers`](../../frontend/public/_headers). El navegador solo carga recursos del propio dominio y ninguna otra web puede mostrar la app dentro de un marco. Si la app va a llamar a otro dominio, como el del backend o Sentry, hay que permitirlo ahí; si no, el navegador lo bloquea.
 - **Credenciales:** `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` son secretos del entorno `production` de GitHub, al que solo accede `main`. El token solo puede editar Workers.
 - **Versión nueva en el móvil:** se descarga al abrir la app y se usa a partir de la siguiente apertura.
 
