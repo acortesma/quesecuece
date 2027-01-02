@@ -28,6 +28,7 @@ Nombre técnico: `quesecuece`. Icono: una Q en forma de sartén vista desde arri
 | Código repetitivo en Java | `record` para los datos inmutables; Lombok para entidades, inyección de dependencias y logs. Los objetos se crean con el constructor, para que un campo olvidado no compile; `@Builder`, solo con varios campos opcionales o fáciles de cruzar | Con el primer módulo |
 | Documentación de la API | springdoc la genera desde el código, con las anotaciones en una interfaz aparte del controlador, y Swagger UI solo se activa en local. No es el contrato con el frontend, que [se define con Zod](desarrollo.md#contrato-entre-frontend-y-backend) | Con el primer endpoint |
 | Seguridad del código | CodeQL analiza el código y Dependabot propone actualizar las dependencias | Decidido |
+| Instalación de paquetes npm | Seguimos con npm, con las protecciones que pnpm trae por defecto activadas en [`.npmrc`](../../frontend/.npmrc): las dependencias no ejecutan scripts al instalarse, no se instalan versiones con menos de 7 días ni paquetes desde Git | Decidido |
 | SonarQube Cloud | Se valora tras la primera funcionalidad, para duplicación, complejidad y cobertura | Aplazado |
 
 ## Módulos
