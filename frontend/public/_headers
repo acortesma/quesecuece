@@ -1,0 +1,6 @@
+# The app loads nothing from other origins. Before adding one (API, Sentry), allow it in the
+# policy: the browser blocks the rest.
+/*
+  Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
